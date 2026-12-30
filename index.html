@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 66 — مختبر هندسة المطارات والمدرجات والعمليات الجوية الأرضية | Airport &amp; Airfield Engineering Lab</title>
+<meta name="description" content="Interactive educational airport and airfield engineering lab: runway length corrections and declared distances, wind components and wind-rose coverage, simplified ACN/PCN and CBR pavement screening, obstacle limitation surfaces, runway capacity and delay, apron/fuel/baggage ground operations, noise screening radius and strict hourly-operations CSV analysis. المطور مرتضى / Developer Mortada.">
+<style>
+:root{color-scheme:dark;--bg:#050b1d;--panel:rgba(13,30,64,.88);--panel2:rgba(10,24,52,.94);--ink:#e8f3ff;--mut:#a5c8ea;--em:#34d399;--sky:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--line:rgba(125,211,252,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,#0d3a2e 0,transparent 60%),radial-gradient(900px 550px at 5% 0,#2a1650 0,transparent 55%),var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(52,211,153,.16),transparent 65%);z-index:0;transform:translate(-50%,-50%);left:50%;top:20%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 110px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#0b2a4a;color:#fff;padding:8px 14px;border-radius:10px;z-index:70}
+.skip:focus{top:8px}
+nav{-webkit-backdrop-filter:blur(14px) saturate(1.4);position:sticky;top:8px;z-index:50;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;background:rgba(8,20,44,.9);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.navlinks{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+#langBtn{flex:0 0 auto}
+nav a{color:var(--ink);text-decoration:none;padding:11px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:.92rem;white-space:nowrap}
+nav a:hover,nav a:focus{background:rgba(56,189,248,.18)}
+.btn{cursor:pointer;border:1px solid rgba(52,211,153,.55);color:#04160f;font-weight:700;border-radius:12px;padding:9px 16px;min-height:44px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 6s linear infinite;position:relative;overflow:hidden;font:inherit;white-space:nowrap;transition:filter .15s ease,transform .15s ease,opacity .15s ease}
+.btn.ghost{background:rgba(14,32,66,.92);color:var(--ink);border-color:var(--line)}
+.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);filter:brightness(.95)}
+.btn:disabled{opacity:.45;cursor:not-allowed;animation:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.chip{transition:background .15s ease,transform .15s ease,border-color .15s ease}
+.chip:hover{border-color:var(--em);background:rgba(20,50,90,.95)}
+button:focus-visible,a:focus-visible,.eq:focus-visible,input:focus-visible,textarea:focus-visible,.eq:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@keyframes flow{to{background-position:240% 0}}
+.hero{margin-top:16px}
+.mz-scene{height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#0d3a2e,#123a5e 45%,#07122b 78%);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mz-scene canvas{width:100%;height:100%;display:block}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.25;margin:18px 0 6px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.sub{color:var(--mut);font-size:1.05rem;margin:0 0 8px}
+.credit{font-weight:700}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 2px;color:var(--sky);font-size:.88rem;background:rgba(14,32,66,.7)}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(80,55,5,.35);border-radius:14px;padding:12px 16px;margin:14px 0}
+.card{scroll-margin-top:96px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin:22px 0;backdrop-filter:blur(10px);position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(190,230,255,.08)}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 8s linear infinite}
+.card h2{margin:0 0 6px;font-size:1.45rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ic{width:34px;height:34px;flex:0 0 34px;color:var(--em);animation:bob 3.2s ease-in-out infinite;transition:transform .2s ease}
+.card h2:hover .ic{animation:none;transform:scale(1.15) rotate(-4deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.note{color:var(--mut);margin:4px 0 14px}
+.eq{background:rgba(6,18,40,.85);border:1px dashed rgba(125,211,252,.45);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem;overflow-x:auto}
+.eq code{color:var(--sky);direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+label.f{display:block;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 12px}
+label.f span{display:block;font-size:.9rem;color:var(--mut);margin-bottom:6px}
+label.f input,label.f select{width:100%;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;min-height:44px}
+label.f input:hover,label.f select:hover,textarea:hover{border-color:rgba(125,211,252,.7)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(239,68,68,.35)}
+table.rose{width:100%;border-collapse:collapse;margin-top:12px;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;overflow:hidden}
+table.rose caption{text-align:start;color:var(--mut);font-size:.92rem;padding:10px 12px}
+table.rose th,table.rose td{padding:8px 10px;border-top:1px solid rgba(125,211,252,.15);text-align:start;font-size:.95rem}
+table.rose input{width:100%;min-width:76px;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-height:44px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:16px}
+.out{background:linear-gradient(160deg,rgba(6,40,34,.9),rgba(10,24,52,.95));border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:12px 14px}
+.out .k{color:var(--mut);font-size:.9rem}
+.out .v{font-size:1.5rem;font-weight:800;color:var(--em);direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.out .u{color:var(--sky);font-size:.9rem;font-weight:600}
+.err{display:none;border:1px solid rgba(239,68,68,.6);background:rgba(80,10,10,.35);border-radius:12px;padding:10px 14px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#fca5a5;font-weight:600}
+.err.show{display:block}
+.status{margin-top:12px;color:var(--sky);font-weight:600;overflow-wrap:anywhere}
+.status.alert{color:var(--amber)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:.5s}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:240% 100%;animation:flow 6s linear infinite}
+.kpi .k{color:var(--mut);font-size:.88rem;min-height:2.6em}
+.kpi .v{font-size:1.5rem;font-weight:800;background:linear-gradient(100deg,var(--em),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi .u{color:var(--mut);font-size:.85rem}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 22px rgba(52,211,153,.28)}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:16px}
+.chartbox{background:var(--panel2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px}
+.chartbox h3{margin:0 0 8px;font-size:1rem}
+.chartbox canvas{width:100%;height:220px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+.log{background:rgba(4,12,28,.9);border:1px solid rgba(125,211,252,.25);border-radius:14px;padding:10px 14px;margin-top:14px;max-height:180px;overflow-y:auto;font-size:.9rem}
+.log div{padding:3px 0;border-bottom:1px dashed rgba(125,211,252,.15)}
+.log div:last-child{border-bottom:none}
+.log time{color:var(--sky);direction:ltr;unicode-bidi:embed}
+textarea{width:100%;min-height:170px;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:16px;direction:ltr;text-align:left}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+footer{margin-top:22px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(10,24,52,.72);color:var(--mut)}
+footer a{color:var(--sky);display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;border-radius:8px}
+footer a:hover{background:rgba(56,189,248,.15)}
+#howto ol{padding-inline-start:22px}#howto li{margin:8px 0}
+.sab-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:80;width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 32px rgba(239,68,68,.45);animation:bob 3s ease-in-out infinite;padding:0}
+.sab-fab:hover{filter:brightness(1.1)}
+.sab-fab .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+.sab-fab .eye.l{left:17px}.sab-fab .eye.r{right:17px}
+.sab-fab .pupil{position:absolute;width:7px;height:9px;background:#111827;border-radius:50%;left:3px;top:4px;transition:transform .08s linear}
+.sab-panel{position:fixed;bottom:96px;inset-inline-end:18px;z-index:81;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));height:min(560px,calc(100dvh - 120px));background:rgba(8,20,44,.97);border:1px solid var(--line);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.sab-panel.open{display:flex}
+.sab-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sab-head .ball{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);position:relative;flex:0 0 38px}
+.sab-head .ball i{position:absolute;top:13px;width:7px;height:10px;background:#fff;border-radius:50%}
+.sab-head .ball i:first-child{left:10px}.sab-head .ball i:last-child{right:10px}
+.sab-head h3{margin:0;font-size:1.05rem;flex:1}
+.sab-close{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font:inherit}
+.sab-close:hover{border-color:var(--em);background:rgba(56,189,248,.15)}
+.sab-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.msg.bot{background:rgba(14,32,66,.95);border:1px solid rgba(125,211,252,.3);align-self:flex-start}
+.msg.user{background:linear-gradient(120deg,rgba(52,211,153,.3),rgba(125,211,252,.3));border:1px solid rgba(52,211,153,.45);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.chip{min-height:44px;cursor:pointer;border:1px solid var(--line);background:rgba(14,32,66,.9);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem}
+.sab-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.sab-form input{flex:1;min-width:0;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:44px}
+@media (max-width:560px){.wrap{padding:6px 10px 110px}.card{padding:11px 10px;margin:10px 0}.card h2{font-size:1.15rem;line-height:1.35}.ic{width:28px;height:28px;flex-basis:28px}.hero{margin-top:6px}.mz-scene{height:200px}h1{font-size:1.35rem;line-height:1.3;margin:8px 0 2px}.sub{font-size:.88rem;line-height:1.5;margin:0 0 4px}.credit{font-size:.82rem;line-height:1.45;margin:2px 0}.hero>p:not(.sub):not(.credit){margin:4px 0;line-height:1.4}.badge{font-size:.72rem;padding:1px 7px;margin:2px 1px}.warn{font-size:.82rem;line-height:1.45;padding:7px 10px;margin:8px 0}.note{font-size:.88rem;line-height:1.5;margin:2px 0 8px}.kpis{gap:8px;margin-top:8px}.kpi{padding:10px}.kpi .k{font-size:.8rem;line-height:1.4;min-height:2.2em}.kpi .v{font-size:1.28rem;line-height:1.3}.kpi .u{font-size:.78rem;line-height:1.35}nav{top:4px;padding:5px 8px}nav a{padding:8px}.sab-panel{inset-inline-end:12px;bottom:92px}table.rose th,table.rose td{padding:6px 6px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow" aria-hidden="true"></div>
+<div class="wrap">
+<a class="skip" href="#dashboard" data-i18n="skip">تخطَّ إلى لوحة التحكم</a>
+<nav id="mainNav" aria-label="تنقّل LAB 66">
+<div class="navlinks">
+<a href="#dashboard" data-i18n="navDash">لوحة التحكم</a>
+<a href="#m1" data-i18n="nav1">طول المدرج</a>
+<a href="#m2" data-i18n="nav2">الرياح والاتجاه</a>
+<a href="#m3" data-i18n="nav3">الرصف</a>
+<a href="#m4" data-i18n="nav4">العوائق OLS</a>
+<a href="#m5" data-i18n="nav5">السعة والتأخير</a>
+<a href="#m6" data-i18n="nav6">الساحة والأرضي</a>
+<a href="#m7" data-i18n="nav7">الضوضاء</a>
+<a href="#m8" data-i18n="nav8">CSV التشغيل</a>
+<a href="#howto" data-i18n="howTitle">طريقة الاستخدام</a>
+</div>
+<button class="btn ghost" id="langBtn" type="button">English</button>
+</nav>
+<header class="hero">
+<div class="mz-scene"><canvas id="heroCanvas" role="img" aria-label="مشهد مطار متحرك: مدرج بمنظور وأضواء حافة نابضة وطائرة تتحرك وحلقات رادار دوّارة"></canvas></div>
+<h1 data-i18n="title">LAB 66 — مختبر هندسة المطارات والمدرجات والعمليات الجوية الأرضية</h1>
+<p class="sub" data-i18n="subtitle">مختبر جامعي تفاعلي: تصحيح طول المدرج والمسافات المعلنة، مركّبات الرياح وتغطية وردة الرياح، فحص رصف ACN/PCN وCBR مبسّط، سطوح تحديد العوائق، سعة المدرج والتأخير، عمليات الساحة والوقود والأمتعة، نصف قطر فرز الضوضاء، وتحليل CSV صارم لتشغيل ساعة بساعة — كلها محسوبة حياً في متصفحك.</p>
+<p class="credit"><span data-i18n="credit">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<p><span class="badge" data-i18n="badge1">حسابات حقيقية في المتصفح</span> <span class="badge" data-i18n="badge2">نماذج مبسّطة موسومة صراحة</span> <span class="badge" data-i18n="badge3">عيّنات اصطناعية موسومة</span> <span class="badge" data-i18n="badge4">عربي RTL / English LTR</span></p>
+<div class="warn" data-i18n="disclaimer">تعليمي فقط: هذا المختبر ليس تصميم مطار أو مدرج، ولا تخطيط عمليات جوية، ولا فحص مطابقة كود (لا ICAO Annex 14 ولا FAA)، ولا بديلاً عن مهندس مرخّص أو جهة تنظيمية. كل النماذج مبسّطة وموسومة داخل كل قسم مع حدودها، ولا تُستخدم لقرارات تصميم أو تشغيل أو سلامة حقيقية.</div>
+</header>
+<section class="card" id="dashboard" tabindex="-1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="dashTitle">لوحة التحكم الحية — ١٤ مؤشراً</span></h2>
+<p class="note" data-i18n="dashNote">كل مؤشر محسوب حياً من مدخلاتك الحالية في الأقسام الثمانية. غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً؛ المدخل غير الصالح يُظهر — بدل نتيجة قديمة.</p>
+<div class="kpis" id="kpiGrid"></div>
+<div class="charts">
+<div class="chartbox"><h3 data-i18n="chartDash1">المسافات المعلنة مقابل الطول المصحّح (m)</h3><canvas id="chartDeclDash" role="img" aria-label="رسم المسافات المعلنة"></canvas></div>
+<div class="chartbox"><h3 data-i18n="chartDash2">وردة الرياح: التكرار % لكل قطاع (أحمر = يتجاوز حد الرياح العرضية)</h3><canvas id="chartRoseDash" role="img" aria-label="رسم وردة الرياح"></canvas></div>
+<div class="chartbox"><h3 data-i18n="chartDash3">التأخير المبسّط مقابل الطلب (min)</h3><canvas id="chartDelayDash" role="img" aria-label="رسم التأخير مقابل الطلب"></canvas></div>
+</div>
+<div class="rowbtns">
+<button class="btn" id="expCsv" type="button" data-i18n="expCsv">تصدير النتائج CSV</button>
+<button class="btn ghost" id="expJson" type="button" data-i18n="expJson">تصدير JSON</button>
+</div>
+<p class="status" id="exportStatus" role="status"></p>
+<h3 data-i18n="logTitle">سجل الأحداث</h3>
+<div class="log" id="eventLog" aria-live="polite"></div>
+</section>
+
+<section class="card" id="m1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21L10 3M21 21L14 3M12 18v-2.5M12 12.5V10M12 7V4.5M5.5 21h13"/></svg><span data-i18n="m1Title">١ · طول المدرج: تصحيحات تعليمية والمسافات المعلنة</span></h2>
+<p class="note" data-i18n="m1Note">تصحيحات تعليمية بأسلوب ICAO موسومة صراحة (ليست حساب أداء طائرة ولا تصميم مدرج): الارتفاع +٧٪ لكل ٣٠٠ m، الحرارة +١٪ لكل °C فوق حرارة ISA عند الارتفاع (ISA=15−6.5·elev/1000)، والميل +١٠٪ لكل ١٪ ميل — تُطبق بالتتابع على الطول الأساسي. المسافات المعلنة من طولك الفيزيائي: TORA هو الطول الفيزيائي، TODA يضيف الطريق الصافي clearway، ASDA يضيف طريق التوقف stopway، وLDA يطرح العتبة المزاحة. الهامش = TODA − الطول المصحّح؛ السالب يعني قصوراً في هذا النموذج التعليمي ويُعرض بتحذير صريح.</p>
+<div class="eq" tabindex="0"><code>f_elev=1+0.07·elev/300 · ISA=15−6.5·elev/1000 · f_temp=1+0.01·(Tref−ISA) · f_grad=1+0.10·gradient% · L_corr=L_basic·f_elev·f_temp·f_grad · TODA=TORA+clearway · ASDA=TORA+stopway · LDA=physical−displaced</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inBasicLen">الطول الأساسي للمدرج (m)</span><input id="basicLen" type="number" step="any" value="2400" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inElev">ارتفاع المطار عن سطح البحر (m)</span><input id="elev" type="number" step="any" value="500" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inRefTemp">حرارة المطار المرجعية (°C)</span><input id="refTemp" type="number" step="any" value="35" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inGradient">ميل المدرج الطولي (%)</span><input id="gradient" type="number" step="any" value="0.8" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inPhysLen">طول المدرج الفيزيائي (m)</span><input id="physLen" type="number" step="any" value="3200" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inClearway">الطريق الصافي clearway (m)</span><input id="clearway" type="number" step="any" value="200" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inStopway">طريق التوقف stopway (m)</span><input id="stopway" type="number" step="any" value="150" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inDisplaced">العتبة المزاحة displaced threshold (m)</span><input id="displaced" type="number" step="any" value="120" aria-describedby="err1"></label>
+</div>
+<div class="res" id="res1"></div><div class="err" id="err1" role="alert"></div><div class="status alert" id="warn1" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart1">TORA وTODA وASDA وLDA والطول المصحّح (m)</h3><canvas id="chartDecl" role="img" aria-label="رسم المسافات المعلنة والطول المصحّح"></canvas></div></div>
+</section>
+
+<section class="card" id="m2">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h14a3 3 0 1 1-3 3M4 16h6a2.5 2.5 0 1 1-2.5 2.5"/></svg><span data-i18n="m2Title">٢ · الرياح واتجاه المدرج: مركّبات وتغطية وردة رياح</span></h2>
+<p class="note" data-i18n="m2Note">مركّبة رأسية = V·cos(فرق الزاوية) وعرضية = |V·sin(فرق الزاوية)| بين اتجاه الريح القادمة منه واتجاه المدرج. جدول وردة الرياح بثمانية قطاعات قابل للتحرير (عيّنة اصطناعية موسومة): التكرار % وسرعة ممثلة kt لكل قطاع، ويجب أن يجمع التكرار ١٠٠٪. التغطية = مجموع تكرار القطاعات التي مركّبتها العرضية عند السرعة الممثلة لا تتجاوز حدّك. اتجاها المدرج قابلان للاستخدام، لذا الريح الخلفية في اتجاه تصبح رأسية في الاتجاه المعاكس ولا تُخصم هنا — هذا افتراض موسوم، والتشغيل الحقيقي يقيّد أيضاً الريح الخلفية والهبّات وحالة السطح.</p>
+<div class="eq" tabindex="0"><code>headwind=V·cos(wind_dir−heading) · crosswind=|V·sin(wind_dir−heading)| · coverage=Σ freq% where crosswind≤limit (both directions usable / الاتجاهان قابلان للاستخدام)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inHeading">اتجاه المدرج heading (°)</span><input id="heading" type="number" step="any" value="90" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inWindDir">اتجاه الريح القادمة منه (°)</span><input id="windDir" type="number" step="any" value="140" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inWindSpeed">سرعة الريح (kt)</span><input id="windSpeed" type="number" step="any" value="18" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inXwindLimit">حد الرياح العرضية (kt)</span><input id="xwindLimit" type="number" step="any" value="15" aria-describedby="err2"></label>
+</div>
+<table class="rose" id="roseTable">
+<caption data-i18n="roseCaption">وردة رياح اصطناعية موسومة قابلة للتحرير — التكرار % والسرعة الممثلة kt لكل قطاع (يجب أن يجمع التكرار ١٠٠٪)</caption>
+<thead><tr><th scope="col" data-i18n="roseSector">القطاع</th><th scope="col" data-i18n="roseFreq">التكرار %</th><th scope="col" data-i18n="roseSpeed">السرعة الممثلة kt</th><th scope="col" data-i18n="roseCross">المركّبة العرضية kt</th></tr></thead>
+<tbody id="roseBody"></tbody>
+</table>
+<div class="res" id="res2"></div><div class="err" id="err2" role="alert"></div><div class="status alert" id="warn2" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart2">تكرار القطاعات % (أخضر ضمن الحد، أحمر يتجاوزه)</h3><canvas id="chartRose" role="img" aria-label="رسم تكرار قطاعات وردة الرياح"></canvas></div></div>
+</section>
+
+<section class="card" id="m3">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M5 20v-4h14v4M5 16v-3h14v3M8 13V9h8v4M10 9V5h4v4"/></svg><span data-i18n="m3Title">٣ · الرصف: مقارنة ACN/PCN وسماكة مرنة مبسّطة (CBR)</span></h2>
+<p class="note" data-i18n="m3Note">مقارنة ACN/PCN مبسّطة موسومة للتعليم فقط — ليست تحديد PCN رسمياً ولا تقييم تحمّل رصف حقيقي (النظام الحديث ACR/PCR مختلف أيضاً). سماكة الرصف المرن من منحنى CBR مبسّط موسوم: t=(180+90·log10(التكرارات الكلية/10000))·√(10/CBR)·√(حمل العجلة/200) بالمليمتر — ليست تصميم FAA (لا طبقات ولا مواد ولا مناخ ولا توزيع أحمال). إذا أعطت الصيغة سماكة صفراً أو سالبة تُرفض بدل عرض رقم مضلل.</p>
+<div class="eq" tabindex="0"><code>ratio=ACN/PCN (simplified, labelled / مبسّط موسوم) · totalReps=departures/yr×life · t_mm=(180+90·log10(totalReps/10000))·sqrt(10/CBR)·sqrt(wheelLoad_kN/200)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inAcn">ACN للطائرة (–)</span><input id="acn" type="number" step="any" value="52" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inPcn">PCN للمدرج (–)</span><input id="pcn" type="number" step="any" value="60" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inDepartures">المغادرات السنوية (حركة/سنة)</span><input id="departures" type="number" step="any" value="12000" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inDesignLife">عمر التصميم (سنة)</span><input id="designLife" type="number" step="any" value="20" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inCbr">CBR التربة التحتية (%)</span><input id="cbr" type="number" step="any" value="8" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inWheelLoad">حمل العجلة الواحدة (kN)</span><input id="wheelLoad" type="number" step="any" value="220" aria-describedby="err3"></label>
+</div>
+<div class="res" id="res3"></div><div class="err" id="err3" role="alert"></div><div class="status alert" id="warn3" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart3">السماكة المبسّطة مقابل CBR (mm)</h3><canvas id="chartPave" role="img" aria-label="رسم السماكة مقابل CBR"></canvas></div></div>
+</section>
+
+<section class="card" id="m4">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20L21 8M3 20h18M15 20v-6M12 14h6M15 11l3 3"/></svg><span data-i18n="m4Title">٤ · سطوح تحديد العوائق OLS (مبسّط موسوم)</span></h2>
+<p class="note" data-i18n="m4Note">فحص عائق واحد مبسّط موسوم — ليس سطح OLS كاملاً من Annex 14 (لا أقسام متعددة ولا سطوح داخلية/مخروطية ولا تدقيق مساحي). ارتفاع سطح الاقتراب = المسافة من العتبة × الميل، ونصف عرض القمع = 150+0.15·المسافة. داخل القمع يحكم سطح الاقتراب؛ خارجه يحكم السطح الانتقالي بارتفاع (الإزاحة الجانبية−75)·0.143 (ميل ١٤٫٣٪ من حافة شريط نصف عرضه ٧٥ m). الخلوص = المسموح − ارتفاع العائق فوق منسوب العتبة؛ السالب اختراق ويُحذَّر منه صراحة. تنبيه نموذج: السطحان لا يتقاطعان باستمرار عند حافة القمع في هذا التبسيط، فقد يقفز الارتفاع المسموح عند عبور الحافة — لا تقرأ القفزة كميزة فيزيائية.</p>
+<div class="eq" tabindex="0"><code>approach_h=distance·slope · funnel_half=150+0.15·distance · transitional_h=(offset−75)·0.143 · clearance=allowable−obstacle_h</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inObsDist">مسافة العائق من العتبة (m)</span><input id="obsDist" type="number" step="any" value="3000" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inObsOffset">الإزاحة الجانبية عن خط المنتصف الممتد (m)</span><input id="obsOffset" type="number" step="any" value="200" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inObsHeight">ارتفاع العائق فوق منسوب العتبة (m)</span><input id="obsHeight" type="number" step="any" value="45" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inSlopePct">ميل سطح الاقتراب (%)</span><input id="slopePct" type="number" step="any" value="2" aria-describedby="err4"></label>
+</div>
+<div class="res" id="res4"></div><div class="err" id="err4" role="alert"></div><div class="status alert" id="warn4" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart4">مقطع سطح الاقتراب ونقطة العائق (m)</h3><canvas id="chartOls" role="img" aria-label="رسم سطح الاقتراب والعائق"></canvas></div></div>
+</section>
+
+<section class="card" id="m5">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-i18n="m5Title">٥ · سعة المدرج والتأخير والبوابات</span></h2>
+<p class="note" data-i18n="m5Note">فاصل فعال = الأكبر بين الفصل الزمني المطلوب وزمن إشغال المدرج، والإنتاجية = 3600/الفاصل. التأخير تقدير مبسّط موسوم بأسلوب M/D/1: ‏(ρ/(1−ρ))·(زمن الخدمة/2) حيث ρ=الطلب/الإنتاجية — ليس محاكاة حركة جوية (لا مزيج طائرات ولا طقس ولا مدرجات متوازية). عند ρ≥1 لا يوجد تأخير مستقر: يظهر — مع تحذير تجاوز سعة، بلا Infinity. المواقف = سقف(وصول/ساعة × زمن الاستدارة بالساعات × عامل) والعامل مدخل موسوم.</p>
+<div class="eq" tabindex="0"><code>interval=max(separation, occupancy) · throughput=3600/interval · ρ=demand/throughput · delay_min=(ρ/(1−ρ))·(interval/60/2) [M/D/1-style, labelled / مبسّط موسوم] · stands=ceil(arrivals×turnaround_h×factor)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inSeparation">الفصل الزمني بين الحركات (s)</span><input id="separation" type="number" step="any" value="90" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inOccupancy">زمن إشغال المدرج (s)</span><input id="occupancy" type="number" step="any" value="55" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inDemand">الطلب (حركة/ساعة)</span><input id="demand" type="number" step="any" value="34" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inArrivals">الوصول (طائرة/ساعة)</span><input id="arrivals" type="number" step="any" value="18" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inTurnaround">زمن الاستدارة turnaround (min)</span><input id="turnaround" type="number" step="any" value="75" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inGateFactor">عامل المواقف الإضافي (–) — مدخل موسوم</span><input id="gateFactor" type="number" step="any" value="1.15" aria-describedby="err5"></label>
+</div>
+<div class="res" id="res5"></div><div class="err" id="err5" role="alert"></div><div class="status alert" id="warn5" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart5">منحنى التأخير المبسّط مقابل الطلب (min)</h3><canvas id="chartDelay" role="img" aria-label="رسم التأخير مقابل الطلب"></canvas></div></div>
+</section>
+
+<section class="card" id="m6">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M4 21h16M9 21v-6h6v6M12 8v.5"/></svg><span data-i18n="m6Title">٦ · الساحة والعمليات الأرضية: مواقف ووقود وأمتعة</span></h2>
+<p class="note" data-i18n="m6Note">مساحة ساحة مبسّطة موسومة = عدد المواقف من القسم ٥ × بصمة الموقف × عامل ممرات تدريج taxilane تدخله أنت (لا هندسة مواقف ولا خلوص أجنحة ولا طرق خدمة مفصّلة). أيام الوقود = التخزين × نسبة القابل للاستخدام / السحب اليومي. أحزمة الأمتعة = سقف(حقائب/رحلة × رحلات/ساعة / سعة الحزام) مع استغلالها عند هذا العدد الصحيح.</p>
+<div class="eq" tabindex="0"><code>apron=stands×(standW×standL)×taxilane_factor · fuel_days=storage×usable%/daily_uplift · belts=ceil(bags_per_flight×flights_h/belt_capacity)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inStandW">عرض الموقف (m)</span><input id="standW" type="number" step="any" value="45" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inStandL">طول الموقف (m)</span><input id="standL" type="number" step="any" value="60" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inTaxilane">عامل ممرات التدريج (–) — مدخل موسوم</span><input id="taxilane" type="number" step="any" value="1.6" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inFuelUplift">السحب اليومي للوقود (m³/day)</span><input id="fuelUplift" type="number" step="any" value="850" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inFuelStorage">سعة تخزين الوقود (m³)</span><input id="fuelStorage" type="number" step="any" value="6000" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inUsablePct">نسبة الوقود القابل للاستخدام (%)</span><input id="usablePct" type="number" step="any" value="85" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inBagsPerFlight">حقائب لكل رحلة (–)</span><input id="bagsPerFlight" type="number" step="any" value="180" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inFlightsH">رحلات بالساعة (–)</span><input id="flightsH" type="number" step="any" value="18" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inBeltCap">سعة الحزام الواحد (حقيبة/ساعة)</span><input id="beltCap" type="number" step="any" value="1200" aria-describedby="err6"></label>
+</div>
+<div class="res" id="res6"></div><div class="err" id="err6" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart6">بصمة المواقف مقابل مساحة الساحة الكلية (m²)</h3><canvas id="chartApron" role="img" aria-label="رسم مساحة الساحة"></canvas></div></div>
+</section>
+
+<section class="card" id="m7">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4h4l5 5V5L8 10H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span data-i18n="m7Title">٧ · فرز الضوضاء: نصف قطر حدث واحد مبسّط</span></h2>
+<p class="note" data-i18n="m7Note">نصف قطر فرز مبسّط موسوم لحدث واحد بانتشار كروي فقط: r=100·10^((Lref−Lthr)/20) — ليس نموذج INM/AEDT ولا محيط ضوضاء تنظيمياً. يتجاهل امتصاص الهواء والتضاريس ومسارات الطيران وعدد العمليات واتجاهية المحرك؛ ومستوى حدث واحد (مثل SEL) ليس Leq/Ldn التراكمي. السكان داخل الدائرة تقدير فرز بكثافة ثابتة تدخلها، لا تعرّض فعلي.</p>
+<div class="eq" tabindex="0"><code>r=100·10^((Lref−Lthr)/20) [spherical spreading only, labelled / انتشار كروي فقط، موسوم] · area=π·r² · population=area_km²×density</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inLref">مستوى الحدث المرجعي عند ١٠٠ m ‏(dB)</span><input id="lRef" type="number" step="any" value="95" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inLthr">عتبة الفرز (dB)</span><input id="lThr" type="number" step="any" value="65" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inDensity">كثافة السكان (شخص/km²)</span><input id="density" type="number" step="any" value="800" aria-describedby="err7"></label>
+</div>
+<div class="res" id="res7"></div><div class="err" id="err7" role="alert"></div><div class="status alert" id="warn7" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart7">المستوى مقابل المسافة بانتشار كروي (dB)</h3><canvas id="chartNoise" role="img" aria-label="رسم مستوى الضوضاء مقابل المسافة"></canvas></div></div>
+</section>
+
+<section class="card" id="m8">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14v18H5zM5 9h14M12 9v12M8 15h8"/></svg><span data-i18n="m8Title">٨ · تشغيل ساعة بساعة — استيراد CSV صارم</span></h2>
+<p class="note" data-i18n="m8Note">الصق بيانات تشغيل بصيغة دقيقة: رأس hour,movements,wind_dir_deg,wind_speed_kt,delay_min ثم صفوف: ساعة صحيحة ٠–٢٣ فريدة، حركات صحيحة ٠–١٠٠٠٠٠، اتجاه ريح ٠–٣٦٠، سرعة ٠–١٠٠ kt، تأخير ٠–٦٠٠ min. تحليل صارم: كل الأخطاء تُجمع بأرقام أسطرها، وأي خطأ يمسح النتائج كلياً بلا إصلاح صامت أو جزئي. تغطية الريح من البيانات مرجّحة بالحركات: نسبة الحركات التي مركّبتها العرضية مقابل اتجاه المدرج وحدّك الحاليين في القسم ٢ لا تتجاوز الحد. العيّنة المحمّلة عند الفتح اصطناعية موسومة (٢٤ ساعة) وليست بيانات مطار حقيقي.</p>
+<div class="eq" tabindex="0"><code>hour,movements,wind_dir_deg,wind_speed_kt,delay_min · wind coverage = movements-weighted % with crosswind≤current limit at current heading</code></div>
+<p class="status" id="csvOrigin"></p>
+<textarea id="csvText" aria-label="بيانات CSV للتشغيل: رأس hour,movements,wind_dir_deg,wind_speed_kt,delay_min ثم صفوف ساعة وحركات وريح وتأخير" aria-describedby="csvOrigin err8" spellcheck="false"></textarea>
+<div class="rowbtns">
+<button class="btn" id="csvAnalyse" type="button" data-i18n="csvAnalyse">حلّل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-i18n="csvSample">حمّل العيّنة الاصطناعية الموسومة</button>
+<button class="btn ghost" id="csvDownload" type="button" data-i18n="csvDownload">نزّل العيّنة CSV</button>
+<button class="btn ghost" id="csvFileBtn" type="button" data-i18n="csvFileLabel">استورد ملف CSV</button>
+<input id="csvFile" type="file" accept=".csv,text/csv,text/plain" hidden tabindex="-1" aria-hidden="true">
+</div>
+<div class="res" id="res8"></div><div class="err" id="err8" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart8">الحركات لكل ساعة من CSV</h3><canvas id="chartMov" role="img" aria-label="رسم الحركات لكل ساعة"></canvas></div></div>
+</section>
+
+<section class="card" id="howto">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="howTitle">طريقة الاستخدام</span></h2>
+<ol>
+<li data-i18n="how1">ابدأ بلوحة التحكم: ١٤ مؤشراً حياً من الأقسام الثمانية — لاحظ هامش TODA السالب افتراضياً وتحذير القصور.</li>
+<li data-i18n="how2">عدّل الارتفاع والحرارة والميل في القسم ١، ثم اتجاه المدرج وجدول وردة الرياح في القسم ٢ (التكرار يجب أن يجمع ١٠٠٪).</li>
+<li data-i18n="how3">جرّب ACN/PCN وCBR في القسم ٣، وحرّك العائق داخل القمع وخارجه في القسم ٤ لترى السطح الحاكم يتبدل.</li>
+<li data-i18n="how4">ارفع الطلب في القسم ٥ حتى يتجاوز الإنتاجية لترى تحذير تجاوز السعة، ثم تابع أثر المواقف على الساحة في القسم ٦.</li>
+<li data-i18n="how5">الصق بيانات تشغيلك في القسم ٨ ثم اضغط «حلّل CSV»، أو أبقِ العيّنة الاصطناعية الموسومة، ثم صدّر النتائج CSV/JSON من اللوحة (التصدير يُحجب عند أي مدخل غير صالح).</li>
+<li data-i18n="how6">اسأل صابونة AI (الكرة الحمراء) عن أي مؤشر أو قسم — أسئلة المختبر تجيب عنها محلياً من بياناتك الحية، والأسئلة العامة عبر خدمة صابونة.</li>
+</ol>
+<h3 data-i18n="refsTitle">مراجع وحدود النموذج</h3>
+<p class="note" data-i18n="refsNote">مراجع تعليمية فقط: ICAO Annex 14 (تصميم وتشغيل المطارات)، ICAO Doc 9157 (دليل تصميم المطارات)، FAA AC 150/5300-13 (تصميم المطارات) ومنشورات FAA الاستشارية للرصف AC 150/5320. هذا المختبر لا يطبّق أيّاً منها ولا يفحص مطابقة لها. التفاصيل والحدود الكاملة في docs/MODEL_NOTES.md وdocs/REFERENCES.md بالمستودع.</p>
+</section>
+
+<footer>
+<p><strong data-i18n="credit">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 66</p>
+<p><span data-i18n="contact">التواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-i18n="labsPlatform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-i18n="mortadaPlatform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-airport-airfield-engineering" target="_blank" rel="noopener">GitHub</a></p>
+<p data-i18n="footNote">تعليمي فقط — ليس تصميم مطار ولا تخطيط عمليات ولا مطابقة كود ولا بديل مهندس مرخّص أو جهة تنظيمية.</p>
+</footer>
+</div>
+
+<button class="sab-fab" id="sabFab" type="button" aria-label="افتح مساعدة صابونة AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div class="sab-panel" id="sabPanel" role="dialog" aria-modal="false" aria-label="Sabouna AI">
+<div class="sab-head"><div class="ball" aria-hidden="true"><i></i><i></i></div><h3 data-i18n="sabName">صابونة AI</h3><button class="sab-close" id="sabClose" type="button" aria-label="أغلق صابونة AI">✕</button></div>
+<div class="sab-msgs" id="sabMsgs" aria-live="polite"></div>
+<div class="chips" id="sabChips"></div>
+<form class="sab-form" id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="2000" aria-label="رسالتك إلى صابونة AI"><button class="btn" id="sabSendBtn" type="submit" data-i18n="sabSend">إرسال</button></form>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+const L=(ar,en)=>lang==="ar"?ar:en;
+const EN={skip:"Skip to dashboard",navDash:"Dashboard",nav1:"Runway length",nav2:"Wind & orientation",nav3:"Pavement",nav4:"Obstacles OLS",nav5:"Capacity & delay",nav6:"Apron & ground",nav7:"Noise",nav8:"Operations CSV",howTitle:"How to use",
+title:"LAB 66 — Airport & Airfield Engineering Lab",subtitle:"Interactive university lab: runway-length corrections and declared distances, wind components and wind-rose coverage, simplified ACN/PCN and CBR pavement screening, obstacle limitation surfaces, runway capacity and delay, apron/fuel/baggage ground operations, a noise screening radius and strict hourly-operations CSV analysis — all computed live in your browser.",
+credit:"المطور مرتضى / Developer Mortada",badge1:"Real in-browser calculations",badge2:"Simplified models explicitly labelled",badge3:"Synthetic samples labelled",badge4:"Arabic RTL / English LTR",
+disclaimer:"Educational only: this lab is not airport or runway design, not air-operations planning, not a code-compliance check (neither ICAO Annex 14 nor FAA), and not a substitute for a licensed engineer or a regulator. Every model is simplified and labelled in its section with its limits; do not use it for real design, operations or safety decisions.",
+dashTitle:"Live dashboard — 14 KPIs",dashNote:"Every KPI is computed live from your current inputs in the eight sections. Change any value and the dashboard and charts update at once; an invalid input shows — instead of a stale result.",
+chartDash1:"Declared distances vs corrected length (m)",chartDash2:"Wind rose: frequency % per sector (red = exceeds crosswind limit)",chartDash3:"Simplified delay vs demand (min)",expCsv:"Export results CSV",expJson:"Export JSON",logTitle:"Event log",
+m1Title:"1 · Runway length: educational corrections & declared distances",m1Note:"Labelled ICAO-style educational corrections (not aircraft performance calculation, not runway design): elevation +7% per 300 m, temperature +1% per °C above ISA at elevation (ISA=15−6.5·elev/1000), gradient +10% per 1% gradient — applied sequentially to the basic length. Declared distances from your physical runway: TORA is the physical length, TODA adds clearway, ASDA adds stopway, LDA subtracts the displaced threshold. Margin = TODA − corrected length; a negative margin is a shortfall in this educational model and is shown with an explicit warning.",chart1:"TORA, TODA, ASDA, LDA and corrected length (m)",
+inBasicLen:"Basic runway length (m)",inElev:"Aerodrome elevation (m)",inRefTemp:"Aerodrome reference temperature (°C)",inGradient:"Runway longitudinal gradient (%)",inPhysLen:"Physical runway length (m)",inClearway:"Clearway (m)",inStopway:"Stopway (m)",inDisplaced:"Displaced threshold (m)",
+m2Title:"2 · Wind & runway orientation: components & wind-rose coverage",m2Note:"Headwind component = V·cos(angle difference), crosswind = |V·sin(angle difference)| between the direction wind comes from and the runway heading. The eight-sector wind-rose table is editable (labelled synthetic sample): frequency % and representative speed kt per sector, and frequencies must sum to 100%. Coverage = total frequency of sectors whose crosswind component at the representative speed does not exceed your limit. Both runway directions are usable, so a tailwind in one direction becomes a headwind in the opposite and is not deducted here — a labelled assumption; real operations also limit tailwind, gusts and surface state.",chart2:"Sector frequencies % (green within limit, red exceeds it)",
+inHeading:"Runway heading (°)",inWindDir:"Wind direction, coming from (°)",inWindSpeed:"Wind speed (kt)",inXwindLimit:"Crosswind limit (kt)",
+roseCaption:"Editable labelled synthetic wind rose — frequency % and representative speed kt per sector (frequencies must sum to 100%)",roseSector:"Sector",roseFreq:"Frequency %",roseSpeed:"Representative speed kt",roseCross:"Crosswind component kt",
+m3Title:"3 · Pavement: ACN/PCN comparison & simplified flexible thickness (CBR)",m3Note:"A labelled simplified ACN/PCN comparison for teaching only — not an official PCN determination and not a real pavement-strength assessment (the modern ACR/PCR system also differs). Flexible thickness from a labelled simplified CBR curve: t=(180+90·log10(totalReps/10000))·√(10/CBR)·√(wheelLoad/200) in millimetres — not FAA design (no layers, materials, climate or load distribution). If the formula gives zero or negative thickness it is rejected instead of showing a misleading number.",chart3:"Simplified thickness vs CBR (mm)",
+inAcn:"Aircraft ACN (–)",inPcn:"Runway PCN (–)",inDepartures:"Annual departures (movements/yr)",inDesignLife:"Design life (years)",inCbr:"Subgrade CBR (%)",inWheelLoad:"Single wheel load (kN)",
+m4Title:"4 · Obstacle limitation surfaces OLS (simplified, labelled)",m4Note:"A labelled simplified single-obstacle check — not a full Annex 14 OLS (no multiple sections, inner/conical surfaces or surveyed audit). Approach-surface height = distance from threshold × slope; funnel half-width = 150+0.15·distance. Inside the funnel the approach surface governs; outside it the transitional surface governs with height (lateral offset−75)·0.143 (14.3% slope from a strip edge of 75 m half-width). Clearance = allowable − obstacle height above threshold elevation; negative means penetration and is warned explicitly. Model note: the two surfaces do not meet continuously at the funnel edge in this simplification, so allowable height can jump when crossing the edge — do not read the jump as a physical feature.",chart4:"Approach-surface profile and obstacle point (m)",
+inObsDist:"Obstacle distance from threshold (m)",inObsOffset:"Lateral offset from extended centreline (m)",inObsHeight:"Obstacle height above threshold elevation (m)",inSlopePct:"Approach-surface slope (%)",
+m5Title:"5 · Runway capacity, delay & gates",m5Note:"Effective interval = the larger of required separation and runway occupancy; throughput = 3600/interval. Delay is a labelled simplified M/D/1-style estimate: (ρ/(1−ρ))·(service time/2) with ρ=demand/throughput — not air-traffic simulation (no aircraft mix, weather or parallel runways). At ρ≥1 no stable delay exists: it shows — with an over-capacity warning, never Infinity. Stands = ceil(arrivals/hour × turnaround hours × factor), the factor being a labelled input.",chart5:"Simplified delay curve vs demand (min)",
+inSeparation:"Separation between movements (s)",inOccupancy:"Runway occupancy time (s)",inDemand:"Demand (movements/hour)",inArrivals:"Arrivals (aircraft/hour)",inTurnaround:"Turnaround time (min)",inGateFactor:"Extra stand factor (–) — labelled input",
+m6Title:"6 · Apron & ground operations: stands, fuel, baggage",m6Note:"Labelled simplified apron area = stands from section 5 × stand footprint × your taxilane factor (no stand geometry, wingtip clearance or detailed service roads). Fuel days = storage × usable fraction / daily uplift. Baggage belts = ceil(bags per flight × flights/hour / belt capacity) with utilisation at that whole number of belts.",chart6:"Stand footprints vs total apron area (m²)",
+inStandW:"Stand width (m)",inStandL:"Stand length (m)",inTaxilane:"Taxilane factor (–) — labelled input",inFuelUplift:"Daily fuel uplift (m³/day)",inFuelStorage:"Fuel storage capacity (m³)",inUsablePct:"Usable fuel fraction (%)",inBagsPerFlight:"Bags per flight (–)",inFlightsH:"Flights per hour (–)",inBeltCap:"Capacity per belt (bags/hour)",
+m7Title:"7 · Noise screening: simplified single-event radius",m7Note:"A labelled simplified single-event screening radius from spherical spreading only: r=100·10^((Lref−Lthr)/20) — not an INM/AEDT model and not a regulatory noise contour. It ignores atmospheric absorption, terrain, flight tracks, operations count and engine directivity; a single-event level (such as SEL) is not cumulative Leq/Ldn. Population inside the circle is a screening estimate at your constant density, not actual exposure.",chart7:"Level vs distance, spherical spreading (dB)",
+inLref:"Reference event level at 100 m (dB)",inLthr:"Screening threshold (dB)",inDensity:"Population density (people/km²)",
+m8Title:"8 · Hourly operations — strict CSV import",m8Note:"Paste operations data in the exact form: header hour,movements,wind_dir_deg,wind_speed_kt,delay_min then rows with integer hour 0–23 unique, integer movements 0-100000, wind direction 0–360, speed 0–100 kt, delay 0–600 min. Strict analysis: all errors are collected with line numbers, and any error clears results completely with no silent or partial fixes. Wind coverage from the data is movements-weighted: the % of movements whose crosswind component against your current heading and limit in section 2 does not exceed the limit. The sample loaded at open is labelled synthetic (24 hours), not real airport data.",chart8:"Movements per hour from CSV",
+csvAnalyse:"Analyse CSV",csvSample:"Load labelled synthetic sample",csvDownload:"Download sample CSV",csvFileLabel:"Import CSV file",
+how1:"Start at the dashboard: 14 live KPIs from the eight sections — note the default negative TODA margin and its shortfall warning.",how2:"Change elevation, temperature and gradient in section 1, then runway heading and the wind-rose table in section 2 (frequencies must sum to 100%).",how3:"Try ACN/PCN and CBR in section 3, and move the obstacle inside and outside the funnel in section 4 to see the governing surface switch.",how4:"Raise demand in section 5 past throughput to see the over-capacity warning, then follow the stands into the apron area in section 6.",how5:"Paste your operations data in section 8 then press Analyse CSV, or keep the labelled synthetic sample, then export CSV/JSON from the dashboard (export is blocked while any input is invalid).",how6:"Ask Sabouna AI (the red ball) about any KPI or section — lab questions are answered locally from your live data, general questions via the Sabouna service.",
+refsTitle:"References & model limits",refsNote:"Educational references only: ICAO Annex 14 (aerodrome design and operations), ICAO Doc 9157 (aerodrome design manual), FAA AC 150/5300-13 (airport design) and the FAA pavement advisory circulars AC 150/5320 series. This lab implements none of them and checks no compliance with them. Full detail and limits in docs/MODEL_NOTES.md and docs/REFERENCES.md in the repository.",
+contact:"Contact:",labsPlatform:"Unified labs platform",mortadaPlatform:"Mortada Platform",footNote:"Educational only — not airport design, not operations planning, not code compliance, not a substitute for a licensed engineer or a regulator.",sabName:"صابونة AI",sabSend:"Send"};
+const AR={};
+document.querySelectorAll("[data-i18n]").forEach(el=>{AR[el.dataset.i18n]=el.textContent;});
+function fmt(v,d){if(v===null||v===undefined||!Number.isFinite(v))return"—";if(Math.abs(v)<0.0005)v=0;const a=Math.abs(v);if(a!==0&&(a<0.001||a>=1e7))return v.toExponential(3);return v.toLocaleString("en-US",{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d});}
+/* wind-rose sectors: name, direction the wind comes from, default freq %, default speed kt (labelled synthetic sample) */
+const SECTORS=[["N","شمال",0,10,14],["NE","شمال شرق",45,14,16],["E","شرق",90,22,18],["SE","جنوب شرق",135,16,24],
+["S","جنوب",180,10,15],["SW","جنوب غرب",225,12,18],["W","غرب",270,8,16],["NW","شمال غرب",315,8,11]];
+(function buildRose(){
+ const tb=$("roseBody");
+ SECTORS.forEach((s,i)=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML='<th scope="row"><span class="rose-name" data-idx="'+i+'"></span> ('+s[2]+'°)</th>'+
+   '<td><input id="roseFreq'+i+'" type="number" step="any" value="'+s[3]+'" aria-describedby="err2"></td>'+
+   '<td><input id="roseSpd'+i+'" type="number" step="any" value="'+s[4]+'" aria-describedby="err2"></td>'+
+   '<td id="roseX'+i+'">—</td>';
+  tb.appendChild(tr);
+ });
+})();
+function roseLabels(){
+ document.querySelectorAll(".rose-name").forEach(el=>{
+  const s=SECTORS[Number(el.dataset.idx)];el.textContent=L(s[1],s[0]);});
+ SECTORS.forEach((s,i)=>{
+  $("roseFreq"+i).setAttribute("aria-label",L("تكرار قطاع "+s[1]+" بالنسبة المئوية","Frequency of sector "+s[0]+" in percent"));
+  $("roseSpd"+i).setAttribute("aria-label",L("السرعة الممثلة لقطاع "+s[1]+" بالعقدة","Representative speed of sector "+s[0]+" in knots"));});
+}
+/* input specs: id -> [min,max,arLabel,enLabel,section] */
+const SPECS={
+basicLen:[100,8000,"الطول الأساسي","basic length",1],elev:[-400,4000,"الارتفاع","elevation",1],refTemp:[-30,60,"الحرارة المرجعية","reference temperature",1],gradient:[0,5,"الميل %","gradient %",1],
+physLen:[100,10000,"الطول الفيزيائي","physical length",1],clearway:[0,2000,"clearway","clearway",1],stopway:[0,2000,"stopway","stopway",1],displaced:[0,5000,"العتبة المزاحة","displaced threshold",1],
+heading:[0,360,"اتجاه المدرج","runway heading",2],windDir:[0,360,"اتجاه الريح","wind direction",2],windSpeed:[0,100,"سرعة الريح kt","wind speed kt",2],xwindLimit:[0,50,"حد الرياح العرضية kt","crosswind limit kt",2],
+acn:[1,200,"ACN","ACN",3],pcn:[1,200,"PCN","PCN",3],departures:[1,500000,"المغادرات السنوية","annual departures",3],designLife:[1,60,"عمر التصميم","design life",3],cbr:[0.5,100,"CBR %","CBR %",3],wheelLoad:[10,1000,"حمل العجلة kN","wheel load kN",3],
+obsDist:[0,20000,"مسافة العائق","obstacle distance",4],obsOffset:[0,5000,"الإزاحة الجانبية","lateral offset",4],obsHeight:[0,500,"ارتفاع العائق","obstacle height",4],slopePct:[0.1,10,"ميل الاقتراب %","approach slope %",4],
+separation:[10,600,"الفصل s","separation s",5],occupancy:[5,600,"إشغال المدرج s","runway occupancy s",5],demand:[0,200,"الطلب/ساعة","demand/hour",5],arrivals:[0,200,"الوصول/ساعة","arrivals/hour",5],turnaround:[5,600,"الاستدارة min","turnaround min",5],gateFactor:[1,2,"عامل المواقف","stand factor",5],
+standW:[5,200,"عرض الموقف","stand width",6],standL:[5,300,"طول الموقف","stand length",6],taxilane:[1,3,"عامل ممرات التدريج","taxilane factor",6],fuelUplift:[1,100000,"سحب الوقود اليومي","daily fuel uplift",6],fuelStorage:[1,1000000,"تخزين الوقود","fuel storage",6],usablePct:[1,100,"نسبة الوقود القابل للاستخدام %","usable fuel %",6],bagsPerFlight:[0,1000,"حقائب/رحلة","bags/flight",6],flightsH:[0,200,"رحلات/ساعة","flights/hour",6],beltCap:[1,10000,"سعة الحزام","belt capacity",6],
+lRef:[50,140,"Lref dB","Lref dB",7],lThr:[30,120,"عتبة الفرز dB","screening threshold dB",7],density:[0,50000,"كثافة السكان","population density",7]};
+SECTORS.forEach((s,i)=>{
+ SPECS["roseFreq"+i]=[0,100,"تكرار قطاع "+s[1]+" %","sector "+s[0]+" frequency %",2];
+ SPECS["roseSpd"+i]=[0,100,"سرعة قطاع "+s[1]+" kt","sector "+s[0]+" speed kt",2];});
+const SEC_IDS={1:["basicLen","elev","refTemp","gradient","physLen","clearway","stopway","displaced"],
+2:["heading","windDir","windSpeed","xwindLimit"].concat(SECTORS.flatMap((s,i)=>["roseFreq"+i,"roseSpd"+i])),
+3:["acn","pcn","departures","designLife","cbr","wheelLoad"],
+4:["obsDist","obsOffset","obsHeight","slopePct"],
+5:["separation","occupancy","demand","arrivals","turnaround","gateFactor"],
+6:["standW","standL","taxilane","fuelUplift","fuelStorage","usablePct","bagsPerFlight","flightsH","beltCap"],
+7:["lRef","lThr","density"]};
+function readSec(sec){
+ const vals={},errs=[];
+ for(const id of SEC_IDS[sec]){
+  const el=$(id),raw=el.value.trim(),spec=SPECS[id];
+  const v=raw===""?NaN:Number(raw);
+  if(!Number.isFinite(v)||v<spec[0]||v>spec[1]){
+   el.setAttribute("aria-invalid","true");
+   errs.push(L(spec[2]+" يجب أن يكون رقماً منتهياً بين "+spec[0]+" و"+spec[1],spec[3]+" must be a finite number between "+spec[0]+" and "+spec[1]));
+  }else{el.removeAttribute("aria-invalid");vals[id]=v;}
+ }
+ return{vals,errs};
+}
+function showSec(sec,outs,errs){
+ const res=$("res"+sec),err=$("err"+sec);
+ if(errs&&errs.length){
+  res.innerHTML='<div class="out"><div class="k">'+L("غير صالح — لا نتائج","Invalid — no results")+'</div><div class="v">—</div></div>';
+  err.textContent=errs.join("\n");err.classList.add("show");return;
+ }
+ err.textContent="";err.classList.remove("show");
+ res.innerHTML=outs.map(o=>'<div class="out"><div class="k">'+o[0]+'</div><div class="v">'+o[1]+'</div><div class="u">'+(o[2]||"")+'</div></div>').join("");
+}
+const state={s1:null,s2:null,s3:null,s4:null,s5:null,s6:null,s7:null,s8:null};
+const EPS=1e-9;
+function crosswind(dirDeg,speed,heading){return Math.abs(speed*Math.sin((dirDeg-heading)*Math.PI/180));}
+function computeAll(){
+ /* 1 runway length + declared distances */
+ let r=readSec(1);
+ const errs1=r.errs.slice();
+ if(!errs1.length&&r.vals.displaced>=r.vals.physLen)
+  errs1.push(L("العتبة المزاحة يجب أن تكون أصغر من الطول الفيزيائي وإلا صار LDA صفراً أو سالباً","Displaced threshold must be smaller than the physical length, otherwise LDA is zero or negative"));
+ if(errs1.length){state.s1=null;showSec(1,null,errs1);$("warn1").textContent="";
+  if(r.vals.displaced>=r.vals.physLen){$("displaced").setAttribute("aria-invalid","true");$("physLen").setAttribute("aria-invalid","true");}}
+ else{const v=r.vals,isa=15-6.5*v.elev/1000,fElev=1+0.07*v.elev/300,fTemp=1+0.01*(v.refTemp-isa),fGrad=1+0.10*v.gradient,
+  corrected=v.basicLen*fElev*fTemp*fGrad,tora=v.physLen,toda=tora+v.clearway,asda=tora+v.stopway,lda=v.physLen-v.displaced,margin=toda-corrected;
+  state.s1={...v,isa,fElev,fTemp,fGrad,corrected,tora,toda,asda,lda,margin};
+  $("warn1").textContent=margin===0?L("الهامش صفر بالضبط: TODA يساوي الطول المصحّح في هذا النموذج التعليمي.","Zero margin exactly: TODA equals the corrected length in this educational model."):margin<0?L("تحذير قصور: TODA أقصر من الطول المصحّح بمقدار "+fmt(-margin,1)+" m في هذا النموذج التعليمي — المدرج لا يكفي بهذه المدخلات.","Shortfall warning: TODA is "+fmt(-margin,1)+" m shorter than the corrected length in this educational model — the runway does not suffice with these inputs.")
+   :L("الهامش موجب: TODA يغطي الطول المصحّح في هذا النموذج التعليمي.","Positive margin: TODA covers the corrected length in this educational model.");
+  showSec(1,[[L("حرارة ISA عند الارتفاع","ISA temperature at elevation"),fmt(isa,2),"°C"],
+  [L("عامل تصحيح الارتفاع","Elevation correction factor"),fmt(fElev,4),"–"],
+  [L("عامل تصحيح الحرارة","Temperature correction factor"),fmt(fTemp,4),"–"],
+  [L("عامل تصحيح الميل","Gradient correction factor"),fmt(fGrad,4),"–"],
+  [L("الطول المصحّح","Corrected runway length"),fmt(corrected,1),"m"],
+  [L("TORA","TORA"),fmt(tora,0),"m"],[L("TODA","TODA"),fmt(toda,0),"m"],
+  [L("ASDA","ASDA"),fmt(asda,0),"m"],[L("LDA","LDA"),fmt(lda,0),"m"],
+  [L("هامش TODA − المصحّح","Margin TODA − corrected"),fmt(margin,1),"m"]]);}
+ /* 2 wind + rose coverage */
+ r=readSec(2);
+ if(r.errs.length){state.s2=null;showSec(2,null,r.errs);$("warn2").textContent="";
+  SECTORS.forEach((s,i)=>{$("roseX"+i).textContent="—";});}
+ else{const v=r.vals,diff=(v.windDir-v.heading)*Math.PI/180,
+  head=v.windSpeed*Math.cos(diff),cross=Math.abs(v.windSpeed*Math.sin(diff));
+  const sectors=SECTORS.map((s,i)=>({name:s[0],ar:s[1],dir:s[2],freq:v["roseFreq"+i],spd:v["roseSpd"+i],
+   cross:crosswind(s[2],v["roseSpd"+i],v.heading)}));
+  sectors.forEach((s,i)=>{$("roseX"+i).textContent=fmt(s.cross,2);});
+  const freqSum=sectors.reduce((a,s)=>a+s.freq,0);
+  let coverage=null;
+  const failing=sectors.filter(s=>s.cross>v.xwindLimit+EPS).map(s=>s.name);
+  if(Math.abs(freqSum-100)<=0.01+EPS){
+   coverage=sectors.filter(s=>s.cross<=v.xwindLimit+EPS).reduce((a,s)=>a+s.freq,0);
+  }
+  state.s2={...v,head,cross,sectors,freqSum,coverage,failing};
+  const errs2=[];
+  if(coverage===null)errs2.push(L("مجموع تكرار قطاعات وردة الرياح = "+fmt(freqSum,2)+"% ويجب أن يساوي ١٠٠٪ (±٠٫٠١) — التغطية محذوفة حتى يصح المجموع، بلا تطبيع صامت.","Wind-rose sector frequencies sum to "+fmt(freqSum,2)+"% and must equal 100% (±0.01) — coverage is cleared until the sum is right, with no silent normalisation."));
+  /* showSec would hide results on error; coverage error is shown in warn2 instead, results stay with coverage — */
+  $("warn2").textContent=errs2.join(" ")+(cross>v.xwindLimit+EPS
+   ?L(" تحذير: المركّبة العرضية الحالية "+fmt(cross,2)+" kt تتجاوز حدّك "+fmt(v.xwindLimit,1)+" kt."," Warning: the current crosswind component "+fmt(cross,2)+" kt exceeds your limit of "+fmt(v.xwindLimit,1)+" kt."):"");
+  showSec(2,[[L("المركّبة الأمامية (سالب = خلفية)","Headwind component (negative = tailwind)"),fmt(head,2),"kt"],
+  [L("المركّبة العرضية","Crosswind component"),fmt(cross,2),"kt"],
+  [L("ضمن حد الرياح العرضية؟","Within crosswind limit?"),cross<=v.xwindLimit+EPS?L("نعم","Yes"):L("لا","No"),""],
+  [L("مجموع تكرار القطاعات","Sector frequency sum"),fmt(freqSum,2),"%"],
+  [L("تغطية وردة الرياح (اتجاهان قابلان للاستخدام)","Wind-rose coverage (both directions usable)"),coverage===null?"—":fmt(coverage,1),"%"],
+  [L("قطاعات تتجاوز الحد","Sectors exceeding the limit"),failing.length?failing.join(", "):L("لا شيء","none"),""]]);}
+ /* 3 pavement */
+ r=readSec(3);
+ if(r.errs.length){state.s3=null;showSec(3,null,r.errs);$("warn3").textContent="";}
+ else{const v=r.vals,totalReps=v.departures*v.designLife,
+  t=(180+90*Math.log10(totalReps/10000))*Math.sqrt(10/v.cbr)*Math.sqrt(v.wheelLoad/200),ratio=v.acn/v.pcn;
+  if(!(totalReps>0)||!Number.isFinite(t)||t<=0){state.s3=null;
+   showSec(3,null,[L("صيغة السماكة المبسّطة أعطت قيمة صفراً أو سالبة عند هذه المدخلات (تكرارات كلية صغيرة جداً) — رُفضت بدل عرض سماكة مضللة؛ زد المغادرات أو عمر التصميم.","The simplified thickness formula gives zero or negative thickness at these inputs (total repetitions far too small) — rejected instead of showing a misleading thickness; increase departures or design life.")]);
+   $("warn3").textContent="";}
+  else{state.s3={...v,totalReps,t,ratio};
+   $("warn3").textContent=ratio>1?L("تحذير تعليمي: ACN أكبر من PCN (النسبة فوق ١) في هذه المقارنة المبسّطة — ليس حكم تحمّل رسمياً.","Educational warning: ACN exceeds PCN (ratio above 1) in this simplified comparison — not an official bearing-strength verdict.")
+    :L("ACN لا يتجاوز PCN في هذه المقارنة التعليمية المبسّطة.","ACN does not exceed PCN in this simplified educational comparison.");
+   showSec(3,[[L("نسبة ACN/PCN (مبسّطة موسومة)","ACN/PCN ratio (simplified, labelled)"),fmt(ratio,3),"–"],
+   [L("التكرارات الكلية بعمر التصميم","Total repetitions over design life"),fmt(totalReps,0),"–"],
+   [L("سماكة مرنة مبسّطة CBR","Simplified flexible thickness (CBR)"),fmt(t,1),"mm"],
+   [L("السماكة","Thickness"),fmt(t/10,2),"cm"]]);}}
+ /* 4 obstacle limitation (simplified) */
+ r=readSec(4);
+ if(r.errs.length){state.s4=null;showSec(4,null,r.errs);$("warn4").textContent="";}
+ else{const v=r.vals,approachH=v.obsDist*v.slopePct/100,funnelHalf=150+0.15*v.obsDist,
+  inside=v.obsOffset<=funnelHalf,transH=(v.obsOffset-75)*0.143,
+  allowable=inside?approachH:transH,clearance=allowable-v.obsHeight;
+  state.s4={...v,approachH,funnelHalf,inside,transH,allowable,clearance};
+  $("warn4").textContent=clearance===0?L("العائق على السطح الحاكم بالضبط في هذا الفحص المبسّط.","The obstacle is exactly on the governing surface in this simplified check."):clearance<0?L("تحذير اختراق: العائق يخترق السطح الحاكم بمقدار "+fmt(-clearance,2)+" m في هذا الفحص المبسّط.","Penetration warning: the obstacle penetrates the governing surface by "+fmt(-clearance,2)+" m in this simplified check.")
+   :L("العائق دون السطح الحاكم في هذا الفحص المبسّط.","The obstacle is below the governing surface in this simplified check.");
+  showSec(4,[[L("ارتفاع سطح الاقتراب عند المسافة","Approach-surface height at distance"),fmt(approachH,2),"m"],
+  [L("نصف عرض القمع","Funnel half-width"),fmt(funnelHalf,1),"m"],
+  [L("السطح الحاكم","Governing surface"),inside?L("الاقتراب (داخل القمع)","Approach (inside funnel)"):L("الانتقالي (خارج القمع)","Transitional (outside funnel)"),""],
+  [L("الارتفاع المسموح","Allowable height"),fmt(allowable,2),"m"],
+  [L("الخلوص (مسموح − عائق)","Clearance (allowable − obstacle)"),fmt(clearance,2),"m"]]);}
+ /* 5 capacity, delay, gates */
+ r=readSec(5);
+ if(r.errs.length){state.s5=null;showSec(5,null,r.errs);$("warn5").textContent="";}
+ else{const v=r.vals,interval=Math.max(v.separation,v.occupancy),throughput=3600/interval,
+  rho=v.demand/throughput,serviceMin=interval/60,
+  delay=rho<1?(rho/(1-rho))*(serviceMin/2):null,
+  stands=Math.ceil(v.arrivals*(v.turnaround/60)*v.gateFactor-1e-9);
+  state.s5={...v,interval,throughput,rho,serviceMin,delay,stands};
+  $("warn5").textContent=delay===null?L("تحذير تجاوز سعة: الطلب عند الإنتاجية أو فوقها (ρ≥1) فلا تأخير مستقراً في هذا النموذج — التأخير — وليس رقماً.","Over-capacity warning: demand is at or above throughput (ρ≥1) so no stable delay exists in this model — delay shows —, not a number."):"";
+  showSec(5,[[L("الفاصل الفعال","Effective interval"),fmt(interval,1),"s"],
+  [L("إنتاجية المدرج","Runway throughput"),fmt(throughput,2),L("حركة/ساعة","mov/h")],
+  [L("الاستغلال ρ","Utilisation ρ"),fmt(rho,3),"–"],
+  [L("تأخير مبسّط M/D/1","Simplified M/D/1-style delay"),delay===null?"—":fmt(delay,2),"min"],
+  [L("مواقف مطلوبة","Stands required"),fmt(stands,0),"–"]]);}
+ /* 6 apron & ground ops (stands from section 5) */
+ r=readSec(6);
+ if(r.errs.length||!state.s5){state.s6=null;
+  showSec(6,null,r.errs.length?r.errs:[L("القسم ٥ غير صالح — أصلحه أولاً (عدد المواقف منه)","Section 5 is invalid — fix it first (stand count comes from there)")]);}
+ else{const v=r.vals,standArea=v.standW*v.standL,footprint=state.s5.stands*standArea,
+  apron=footprint*v.taxilane,usableFuel=v.fuelStorage*v.usablePct/100,fuelDays=usableFuel/v.fuelUplift,
+  bagsH=v.bagsPerFlight*v.flightsH,belts=Math.ceil(bagsH/v.beltCap-1e-9),
+  beltUtil=belts>0?100*bagsH/(belts*v.beltCap):0;
+  state.s6={...v,stands:state.s5.stands,standArea,footprint,apron,usableFuel,fuelDays,bagsH,belts,beltUtil};
+  showSec(6,[[L("عدد المواقف (من القسم ٥)","Stands (from section 5)"),fmt(state.s5.stands,0),"–"],
+  [L("بصمة الموقف الواحد","Single stand footprint"),fmt(standArea,0),"m²"],
+  [L("مساحة الساحة الكلية","Total apron area"),fmt(apron,0),"m²"],
+  [L("مساحة الساحة","Apron area"),fmt(apron/10000,2),"ha"],
+  [L("وقود قابل للاستخدام","Usable fuel"),fmt(usableFuel,0),"m³"],
+  [L("أيام مخزون الوقود","Fuel storage days"),fmt(fuelDays,2),L("يوم","days")],
+  [L("حقائب بالساعة","Bags per hour"),fmt(bagsH,0),L("حقيبة/ساعة","bags/h")],
+  [L("أحزمة أمتعة مطلوبة","Baggage belts required"),fmt(belts,0),"–"],
+  [L("استغلال الأحزمة","Belt utilisation"),fmt(beltUtil,1),"%"]]);}
+ /* 7 noise screening */
+ r=readSec(7);
+ const errs7=r.errs.slice();
+ if(!errs7.length&&r.vals.lThr>=r.vals.lRef)
+  errs7.push(L("عتبة الفرز يجب أن تكون دون المستوى المرجعي وإلا صار نصف قطر الفرز ١٠٠ m أو أقل بلا معنى فرز — اخفض العتبة أو ارفع المرجع.","The screening threshold must be below the reference level, otherwise the screening radius is 100 m or less with no screening meaning — lower the threshold or raise the reference."));
+ if(errs7.length){state.s7=null;showSec(7,null,errs7);$("warn7").textContent="";
+  if(r.vals.lThr>=r.vals.lRef){$("lThr").setAttribute("aria-invalid","true");$("lRef").setAttribute("aria-invalid","true");}}
+ else{const v=r.vals,radius=100*Math.pow(10,(v.lRef-v.lThr)/20),
+  areaKm2=Math.PI*radius*radius/1e6,pop=areaKm2*v.density;
+  state.s7={...v,radius,areaKm2,pop};
+  $("warn7").textContent=(v.lRef-v.lThr>50||radius>50000)?L("تحذير معقولية فرز: الفرق بين المرجع والعتبة كبير جداً فامتد نصف القطر خارج نطاق فرز معقول — الرقم استقراء رياضي للانتشار الكروي فقط، لا تعرّض فعلي.","Screening plausibility warning: the reference-to-threshold gap is very large, pushing the radius beyond plausible screening range — the number is a mathematical spherical-spreading extrapolation only, not actual exposure."):"";
+  showSec(7,[[L("نصف قطر فرز الحدث الواحد","Single-event screening radius"),fmt(radius,0),"m"],
+  [L("مساحة دائرة الفرز","Screening circle area"),fmt(areaKm2,2),"km²"],
+  [L("سكان داخل نصف القطر (فرز)","Population inside radius (screening)"),fmt(pop,0),L("شخص","people")]]);}
+ renderKpis();drawAllCharts();
+ if(state.s8||$("csvText").value)analyseCsv(true);
+ if(typeof invalidParts==="function"&&!invalidParts().length)$("exportStatus").textContent="";
+}
+function kpiData(){
+ const s=state,g=(o,k,d)=>o?fmt(o[k],d):"—";
+ return[
+ [L("طول مدرج مصحّح","Corrected runway length"),g(s.s1,"corrected",1),"m"],
+ [L("هامش TODA","TODA margin"),g(s.s1,"margin",1),"m"],
+ [L("رياح عرضية","Crosswind"),g(s.s2,"cross",2),"kt"],
+ [L("تغطية وردة الرياح","Wind-rose coverage"),s.s2&&s.s2.coverage!==null?fmt(s.s2.coverage,1):"—","%"],
+ [L("نسبة ACN/PCN مبسّطة","Simplified ACN/PCN ratio"),g(s.s3,"ratio",3),"–"],
+ [L("سماكة رصف مبسّطة","Simplified pavement thickness"),g(s.s3,"t",1),"mm"],
+ [L("خلوص OLS مبسّط","Simplified OLS clearance"),s.s4?(s.s4.clearance>0?"+":"")+fmt(s.s4.clearance,1):"—","m"],
+ [L("إنتاجية المدرج","Runway throughput"),g(s.s5,"throughput",1),L("حركة/ساعة","mov/h")],
+ [L("تأخير مبسّط","Simplified delay"),s.s5&&s.s5.delay!==null?fmt(s.s5.delay,2):"—","min"],
+ [L("مواقف مطلوبة","Stands required"),g(s.s5,"stands",0),"–"],
+ [L("أيام مخزون الوقود","Fuel storage days"),g(s.s6,"fuelDays",1),L("يوم","days")],
+ [L("أحزمة أمتعة (استغلال)","Baggage belts (utilisation)"),s.s6?fmt(s.s6.belts,0)+" ("+fmt(s.s6.beltUtil,0)+"%)":"—","–"],
+ [L("نصف قطر فرز الضوضاء","Noise screening radius"),g(s.s7,"radius",0),"m"],
+ [L("سكان داخل نصف القطر","Population in radius"),g(s.s7,"pop",0),L("شخص","people")]];
+}
+function renderKpis(){
+ $("kpiGrid").innerHTML=kpiData().map(k=>'<div class="kpi"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="u">'+k[2]+'</div></div>').join("");
+}
+function logEvent(ar,en){
+ const d=document.createElement("div"),time=document.createElement("time");
+ time.textContent=new Date().toLocaleTimeString("en-GB");
+ d.appendChild(time);d.appendChild(document.createTextNode(" — "+L(ar,en)));
+ const log=$("eventLog");log.prepend(d);
+ while(log.children.length>30)log.removeChild(log.lastChild);
+}
+</script>
+<script>
+"use strict";
+/* ---- charts: DPR<=1.5, fixed CSS height, resize redraws without growth ---- */
+function fitCanvas(c){
+ const rect=c.getBoundingClientRect(),w=Math.max(260,Math.round(rect.width)),h=220,
+ dpr=Math.min(1.5,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+ const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ return{ctx,w,h};
+}
+function drawLine(id,series,xLabel,yLabel,points,opts){
+ opts=opts||{};
+ const c=$(id);if(!c)return;const{ctx,w,h}=fitCanvas(c);
+ ctx.direction="ltr";
+ const padR=16,padT=16,padB=38,ph=h-padT-padB;
+ let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+ const eat=p=>{xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);};
+ series.forEach(sr=>sr.pts.forEach(eat));
+ if(points)points.forEach(eat);
+ if(opts.markers)opts.markers.forEach(m=>eat([m.x,m.y]));
+ if(!Number.isFinite(xmin)){ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText(L("لا بيانات صالحة","No valid data"),20,padT+24);return;}
+ const rawYmin=ymin,rawXmin=xmin;
+ if(xmax===xmin){xmax=xmin+1;}if(ymax===ymin){ymax=ymin+1;}
+ const yPad=(ymax-ymin)*0.12;ymin-=yPad;ymax+=yPad;
+ const xPad=(xmax-xmin)*0.04;xmin-=xPad;xmax+=xPad;
+ if(opts.zeroY&&rawYmin>=0)ymin=0;
+ if(opts.zeroX&&rawXmin>=0)xmin=0;
+ if(opts.minX!==undefined&&xmin<opts.minX)xmin=opts.minX;
+ if(xmax<=xmin)xmax=xmin+1;
+ const yTicks=[],xTicks=[];
+ for(let i=0;i<=4;i++){const yv=ymin+(ymax-ymin)*i/4;yTicks.push([yv,fmt(yv,Math.abs(yv)<10?2:(Math.abs(yv)<100?1:0))]);}
+ for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4;xTicks.push([xv,fmt(xv,Math.abs(xv)<10?1:0)]);}
+ const maxLab=Math.max(...yTicks.map(t=>t[1].length),4);
+ const padL=Math.min(120,Math.max(54,maxLab*7.2+16)),pw=w-padL-padR;
+ const X=x=>padL+(x-xmin)/(xmax-xmin)*pw;
+ const Y=y=>padT+ph-(y-ymin)/(ymax-ymin)*ph;
+ ctx.strokeStyle="rgba(125,211,252,.25)";ctx.fillStyle="#a5c8ea";ctx.font="11px system-ui";ctx.lineWidth=1;
+ yTicks.forEach(([yv,lab])=>{const yy=Y(yv);
+  ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(w-padR,yy);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(lab,padL-6,yy+4);});
+ xTicks.forEach(([xv,lab])=>{ctx.textAlign="center";ctx.fillText(lab,X(xv),h-padB+16);});
+ ctx.textAlign="center";ctx.fillText(xLabel,padL+pw/2,h-4);
+ ctx.save();ctx.translate(13,padT+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+ series.forEach(sr=>{ctx.strokeStyle=sr.color;ctx.lineWidth=2.4;ctx.beginPath();
+  sr.pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(X(pt[0]),Y(pt[1]));else ctx.lineTo(X(pt[0]),Y(pt[1]));});ctx.stroke();
+  if(sr.mark){const pt=sr.pts[sr.pts.length-1];ctx.fillStyle=sr.color;ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),4.5,0,7);ctx.fill();}});
+ if(points){ctx.fillStyle="#34d399";points.forEach(pt=>{ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),3.6,0,7);ctx.fill();});}
+ if(opts.markers)opts.markers.forEach(m=>{
+  ctx.fillStyle=m.color||"#fbbf24";ctx.strokeStyle="#07122b";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(X(m.x),Y(m.y),5.5,0,7);ctx.fill();ctx.stroke();
+  if(m.label){ctx.fillStyle="#e8f3ff";ctx.font="11px system-ui";
+   ctx.textAlign=X(m.x)>padL+pw*0.72?"right":"left";
+   ctx.fillText(m.label,X(m.x)+(ctx.textAlign==="right"?-9:9),Y(m.y)-8);}});
+}
+function drawBars(id,items,yLabel,opts){
+ opts=opts||{};
+ const c=$(id);if(!c)return;const{ctx,w,h}=fitCanvas(c);
+ ctx.direction="ltr";
+ const padR=16,padT=18,padB=42,ph=h-padT-padB;
+ if(!items.length||items.some(it=>!Number.isFinite(it.v))){ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText(L("لا بيانات صالحة","No valid data"),20,padT+24);return;}
+ let lo=Math.min(0,...items.map(it=>it.v)),hi=Math.max(0,...items.map(it=>it.v));
+ if(hi===lo)hi=lo+1;
+ const pad=(hi-lo)*0.15;hi+=pad;if(lo<0)lo-=pad;else lo=0;
+ const Y=v=>padT+ph-(v-lo)/(hi-lo)*ph,Y0=Y(0);
+ const dec=opts.decimals!==undefined?opts.decimals:2;
+ const ticks=[];
+ for(let i=0;i<=4;i++){const tv=lo+(hi-lo)*i/4;ticks.push([tv,fmt(tv,dec)]);}
+ const maxLab=Math.max(...ticks.map(t=>t[1].length),4);
+ const padL=Math.min(120,Math.max(54,maxLab*7.2+16)),pw=w-padL-padR;
+ ctx.strokeStyle="rgba(125,211,252,.25)";ctx.fillStyle="#a5c8ea";ctx.font="11px system-ui";
+ ticks.forEach(([tv,lab])=>{const yy=Y(tv);
+  ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(w-padR,yy);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(lab,padL-6,yy+4);});
+ const bw=pw/items.length,labelStep=opts.labelStep||1;
+ items.forEach((it,i)=>{const x=padL+i*bw+bw*0.18,y=Y(it.v);
+  ctx.fillStyle=it.color;
+  ctx.fillRect(x,Math.min(y,Y0),bw*0.64,Math.abs(Y0-y));
+  if(!opts.noValues){ctx.fillStyle="#e8f3ff";ctx.textAlign="center";ctx.fillText(fmt(it.v,dec),x+bw*0.32,it.v<0?y+14:Math.min(y,Y0)-6);}
+  if(i%labelStep===0){ctx.fillStyle="#a5c8ea";ctx.textAlign="center";ctx.fillText(it.label,x+bw*0.32,h-padB+16);}});
+ ctx.save();ctx.translate(13,padT+ph/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillText(yLabel,0,0);ctx.restore();
+}
+function drawAllCharts(){
+ const s=state;
+ /* declared distances + corrected */
+ const declItems=s.s1?[{label:"TORA",v:s.s1.tora,color:"#34d399"},{label:"TODA",v:s.s1.toda,color:"#7dd3fc"},
+  {label:"ASDA",v:s.s1.asda,color:"#a78bfa"},{label:"LDA",v:s.s1.lda,color:"#fbbf24"},
+  {label:L("مصحّح","Corrected"),v:s.s1.corrected,color:"#ef4444"},
+  {label:L("هامش","Margin"),v:s.s1.margin,color:s.s1.margin<0?"#ef4444":"#34d399"}]:[];
+ drawBars("chartDecl",declItems,"m",{decimals:0});
+ drawBars("chartDeclDash",declItems,"m",{decimals:0});
+ /* wind rose frequencies, coloured by limit */
+ const roseItems=s.s2?s.s2.sectors.map(sec=>({label:lang==="ar"?({N:"شمال",NE:"ش.ق",E:"شرق",SE:"ج.ق",S:"جنوب",SW:"ج.غ",W:"غرب",NW:"ش.غ"})[sec.name]:sec.name,v:sec.freq,
+  color:sec.cross<=s.s2.xwindLimit+EPS?"#34d399":"#ef4444"})):[];
+ drawBars("chartRose",roseItems,"%",{decimals:1});
+ drawBars("chartRoseDash",roseItems,"%",{decimals:1});
+ /* pavement thickness vs CBR */
+ const paveLo=s.s3?Math.min(2,s.s3.cbr):2,paveHi=s.s3?Math.max(30,s.s3.cbr):30;
+ drawLine("chartPave",s.s3?[{pts:Array.from({length:41},(_,i)=>{const cbr=paveLo+(paveHi-paveLo)*i/40;
+   return[cbr,(180+90*Math.log10(s.s3.totalReps/10000))*Math.sqrt(10/cbr)*Math.sqrt(s.s3.wheelLoad/200)];}),color:"#34d399"}]:[],
+  "CBR %","t (mm)",null,{zeroY:true,minX:0,markers:s.s3?[{x:s.s3.cbr,y:s.s3.t,color:"#fbbf24",label:"CBR="+fmt(s.s3.cbr,1)+"%"}]:[]});
+ /* OLS approach profile + obstacle */
+ const olsEnd=s.s4?Math.max(1000,s.s4.obsDist*1.25):1000;
+ drawLine("chartOls",s.s4?[{pts:[[0,0],[olsEnd,olsEnd*s.s4.slopePct/100]],color:"#7dd3fc"}]:[],
+  L("المسافة من العتبة (m)","Distance from threshold (m)"),L("الارتفاع (m)","Height (m)"),null,
+  {zeroX:true,zeroY:true,markers:s.s4?[{x:s.s4.obsDist,y:s.s4.obsHeight,color:s.s4.clearance<0?"#ef4444":"#34d399",
+   label:L("عائق","obstacle")+" "+fmt(s.s4.obsHeight,0)+" m"}]:[]});
+ /* delay vs demand, curve stops before rho=1 */
+ const delaySeries=()=>{
+  if(!s.s5)return[];
+  const pts=[],dMax=s.s5.throughput*0.99;
+  for(let i=0;i<=60;i++){const d=dMax*i/60,rho=d/s.s5.throughput;
+   pts.push([d,(rho/(1-rho))*(s.s5.serviceMin/2)]);}
+  return[{pts,color:"#a78bfa"}];
+ };
+ const delayOpts={zeroX:true,zeroY:true,markers:!s.s5?[]:s.s5.delay!==null?[{x:s.s5.demand,y:s.s5.delay,color:"#fbbf24",label:fmt(s.s5.demand,0)+" "+L("حركة/ساعة","mov/h")}]:[{x:s.s5.throughput*0.99,y:(0.99/0.01)*(s.s5.serviceMin/2),color:"#ef4444",label:L("تجاوز سعة ρ≥1","over capacity rho>=1")}]};
+ drawLine("chartDelay",delaySeries(),L("الطلب (حركة/ساعة)","Demand (mov/h)"),L("التأخير (min)","Delay (min)"),null,delayOpts);
+ drawLine("chartDelayDash",delaySeries(),L("الطلب (حركة/ساعة)","Demand (mov/h)"),L("التأخير (min)","Delay (min)"),null,delayOpts);
+ /* apron footprint vs total */
+ drawBars("chartApron",s.s6?[{label:L("بصمات المواقف","Stand footprints"),v:s.s6.footprint,color:"#7dd3fc"},
+  {label:L("ساحة كلية","Total apron"),v:s.s6.apron,color:"#34d399"}]:[],"m²",{decimals:0});
+ /* noise level vs distance */
+ const noiseEnd=s.s7?Math.max(500,s.s7.radius*1.3):500;
+ drawLine("chartNoise",s.s7?[{pts:Array.from({length:61},(_,i)=>{const rr=100+(noiseEnd-100)*i/60;
+   return[rr,s.s7.lRef-20*Math.log10(rr/100)];}),color:"#fbbf24"}]:[],
+  L("المسافة (m)","Distance (m)"),"dB",null,
+  {minX:0,markers:s.s7?[{x:s.s7.radius,y:s.s7.lThr,color:"#ef4444",label:"r="+fmt(s.s7.radius,0)+" m"}]:[]});
+ /* CSV movements by hour */
+ drawMovChart();
+}
+function drawMovChart(){
+ const s=state;
+ drawBars("chartMov",s.s8?s.s8.rows.map(rw=>({label:String(rw.hour),v:rw.movements,color:"#34d399"})):[],
+  L("حركات","movements"),{decimals:0,labelStep:2,noValues:true});
+}
+/* ---- strict hourly-operations CSV ---- */
+/* labelled synthetic 24-hour sample (deterministic, peak 34 movements) */
+const SAMPLE_ROWS=[[0,4,120,9,1.2],[1,3,125,8,1.0],[2,2,130,8,0.8],[3,2,135,9,0.9],[4,3,140,10,1.1],[5,6,145,11,1.6],
+[6,12,150,13,2.4],[7,20,155,15,3.8],[8,28,150,17,5.6],[9,32,145,18,7.2],[10,30,140,18,6.4],[11,29,138,17,5.9],
+[12,27,135,16,5.1],[13,28,132,16,5.4],[14,30,130,17,6.1],[15,32,128,18,7.0],[16,34,140,19,8.6],[17,33,150,18,8.1],
+[18,29,145,16,6.0],[19,24,140,14,4.6],[20,18,135,13,3.4],[21,14,130,12,2.6],[22,10,128,11,1.9],[23,6,125,10,1.4]];
+const SAMPLE_CSV="hour,movements,wind_dir_deg,wind_speed_kt,delay_min\n"+
+ SAMPLE_ROWS.map(rw=>rw.join(",")).join("\n")+"\n";
+let csvOrigin="synthetic-sample";
+function csvOriginText(){
+ return csvOrigin==="synthetic-sample"
+  ?L("مصدر البيانات الحالية: عيّنة اصطناعية موسومة (٢٤ ساعة مولّدة للتعليم، ليست بيانات مطار حقيقي).","Current data origin: labelled synthetic sample (24 generated hours for teaching, not real airport data).")
+  :L("مصدر البيانات الحالية: بيانات أدخلتها أنت.","Current data origin: data entered by you.");
+}
+function csvOriginLabel(origin){
+ return origin==="synthetic-sample"
+  ?L("عيّنة اصطناعية موسومة","labelled synthetic sample")
+  :L("بيانات أدخلتها أنت","data entered by you");
+}
+function analyseCsv(quiet){
+ const rawText=$("csvText").value.replace(/^\uFEFF/,"");
+ const errs=[];
+ $("csvOrigin").textContent=csvOriginText();
+ const fail=()=>{state.s8=null;showSec(8,null,errs);drawMovChart();return false;};
+ if(new Blob([rawText]).size>200*1024){
+  errs.push(L("المدخل أكبر من ٢٠٠KB — رُفض قبل المعالجة","Input exceeds 200 KB — rejected before processing"));
+  return fail();
+ }
+ const lines=rawText.replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+ while(lines.length&&lines[lines.length-1]==="")lines.pop();
+ if(lines.length-1>5000){
+  errs.push(L("أكثر من ٥٠٠٠ صف بيانات — رُفض قبل المعالجة","More than 5000 data rows — rejected before processing"));
+  return fail();
+ }
+ if(!lines.length||lines[0]!=="hour,movements,wind_dir_deg,wind_speed_kt,delay_min")
+  errs.push(L("السطر ١: الرأس يجب أن يكون بالضبط hour,movements,wind_dir_deg,wind_speed_kt,delay_min","Line 1: header must be exactly hour,movements,wind_dir_deg,wind_speed_kt,delay_min"));
+ const numRe=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/,rows=[],seenHours=new Set();
+ for(let i=1;i<lines.length;i++){
+  const ln=i+1,parts=lines[i].split(",");
+  if(parts.length!==5){
+   errs.push(L("السطر "+ln+": يلزم ٥ أعمدة بالضبط، وُجد "+parts.length,"Line "+ln+": exactly 5 columns required, found "+parts.length));continue;}
+  if(!parts.every(p=>numRe.test(p))){
+   errs.push(L("السطر "+ln+": كل القيم يجب أن تكون أرقاماً عشرية صارمة منتهية","Line "+ln+": every value must be a strict finite decimal number"));continue;}
+  const hour=Number(parts[0]),mov=Number(parts[1]),dir=Number(parts[2]),spd=Number(parts[3]),delay=Number(parts[4]);
+  let ok=true;
+  if(!Number.isInteger(hour)||hour<0||hour>23){errs.push(L("السطر "+ln+": الساعة يجب أن تكون عدداً صحيحاً ٠–٢٣","Line "+ln+": hour must be an integer 0–23"));ok=false;}
+  else if(seenHours.has(hour)){errs.push(L("السطر "+ln+": ساعة مكررة "+hour,"Line "+ln+": duplicate hour "+hour));ok=false;}
+  if(!Number.isInteger(mov)||mov<0||mov>100000){errs.push(L("السطر "+ln+": الحركات يجب أن تكون عدداً صحيحاً ٠–١٠٠٠٠٠","Line "+ln+": movements must be an integer 0-100000"));ok=false;}
+  if(!(dir>=0&&dir<=360)){errs.push(L("السطر "+ln+": اتجاه الريح يجب أن يكون ٠–٣٦٠","Line "+ln+": wind direction must be 0–360"));ok=false;}
+  if(!(spd>=0&&spd<=100)){errs.push(L("السطر "+ln+": سرعة الريح يجب أن تكون ٠–١٠٠ kt","Line "+ln+": wind speed must be 0–100 kt"));ok=false;}
+  if(!(delay>=0&&delay<=600)){errs.push(L("السطر "+ln+": التأخير يجب أن يكون ٠–٦٠٠ min","Line "+ln+": delay must be 0–600 min"));ok=false;}
+  if(Number.isInteger(hour)&&hour>=0&&hour<=23)seenHours.add(hour);
+  if(ok)rows.push({hour,movements:mov,dir,spd,delay});
+ }
+ if(!errs.length&&rows.length<1)
+  errs.push(L("يلزم صف بيانات واحد على الأقل","At least one data row is required"));
+ if(errs.length)return fail();
+ rows.sort((a,b)=>a.hour-b.hour);
+ const totalMov=rows.reduce((a,rw)=>a+rw.movements,0);
+ const peak=rows.reduce((a,rw)=>rw.movements>a.movements?rw:a,rows[0]);
+ const meanDelay=rows.reduce((a,rw)=>a+rw.delay,0)/rows.length;
+ const maxDelay=Math.max(...rows.map(rw=>rw.delay));
+ /* movements-weighted wind coverage against current heading/limit (section 2) */
+ let windCoverage=null;
+ if(state.s2&&totalMov>0){
+  const okMov=rows.filter(rw=>crosswind(rw.dir,rw.spd,state.s2.heading)<=state.s2.xwindLimit+EPS)
+   .reduce((a,rw)=>a+rw.movements,0);
+  windCoverage=100*okMov/totalMov;
+ }
+ if(![totalMov,meanDelay,maxDelay].every(Number.isFinite)||(windCoverage!==null&&!Number.isFinite(windCoverage))){
+  errs.push(L("نتجت قيم غير منتهية — رُفض التحليل بدل عرض أرقام مضللة","Non-finite values resulted — analysis rejected instead of showing misleading numbers"));
+  return fail();
+ }
+ state.s8={rows,n:rows.length,totalMov,peakHour:peak.hour,peakMov:peak.movements,
+  windCoverage,meanDelay,maxDelay,origin:csvOrigin};
+ showSec(8,[[L("صفوف (ساعات)","Rows (hours)"),fmt(rows.length,0),""],
+ [L("إجمالي الحركات","Total movements"),fmt(totalMov,0),""],
+ [L("ساعة الذروة","Peak hour"),fmt(peak.hour,0)+":00",""],
+ [L("حركات الذروة","Peak movements"),fmt(peak.movements,0),""],
+ [L("تغطية ريح مرجّحة بالحركات (اتجاه/حد القسم ٢ الحاليان)","Movements-weighted wind coverage (current section-2 heading/limit)"),windCoverage===null?"—":fmt(windCoverage,1),"%"],
+ [L("متوسط التأخير (متوسط حسابي للساعات)","Mean delay (arithmetic mean of hours)"),fmt(meanDelay,2),"min"],
+ [L("أقصى تأخير","Max delay"),fmt(maxDelay,2),"min"]]);
+ drawMovChart();
+ if(typeof invalidParts==="function"&&!invalidParts().length&&$("exportStatus"))$("exportStatus").textContent="";
+ return true;
+}
+/* ---- export with formula-injection guard; blocked while anything is invalid ---- */
+function csvCell(v){
+ if(v===null)return"";
+ if(typeof v==="number")return Number.isFinite(v)?String(v):"";
+ let str=String(v===undefined?"":v);
+ const numeric=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(str.trim());
+ /* a lone "-" is the dimensionless-unit marker, not a formula — never prefix it */
+ if(str!=="-"&&!numeric&&/^\s*[=+\-@\t\r|]/.test(str))str="'"+str;
+ if(/[",\r\n]/.test(str))str='"'+str.replace(/"/g,'""')+'"';
+ return str;
+}
+function invalidParts(){
+ const s=state,parts=[];
+ if(!s.s1)parts.push(L("القسم ١","section 1"));
+ if(!s.s2)parts.push(L("القسم ٢","section 2"));
+ else if(s.s2.coverage===null)parts.push(L("تغطية وردة الرياح (مجموع التكرار ≠ ١٠٠٪)","wind-rose coverage (frequencies ≠ 100%)"));
+ if(!s.s3)parts.push(L("القسم ٣","section 3"));
+ if(!s.s4)parts.push(L("القسم ٤","section 4"));
+ if(!s.s5)parts.push(L("القسم ٥","section 5"));
+ if(!s.s6)parts.push(L("القسم ٦","section 6"));
+ if(!s.s7)parts.push(L("القسم ٧","section 7"));
+ if(!s.s8)parts.push(L("CSV القسم ٨","section 8 CSV"));
+ return parts;
+}
+function exportBlocked(){
+ const bad=invalidParts();
+ if(!bad.length){$("exportStatus").textContent="";return false;}
+ const msg=L("التصدير محجوب: أصلح أولاً "+bad.join("، ")+" — لا يُصدَّر أي ملف بنتائج ناقصة أو قديمة.",
+  "Export blocked: fix "+bad.join(", ")+" first — no file is exported with missing or stale results.");
+ $("exportStatus").textContent=msg;
+ logEvent(msg,msg);
+ return true;
+}
+function exportRows(){
+ const s=state,rows=[["section","quantity","value","unit","origin"]];
+ const add=(sec,q,v,u,origin)=>rows.push([sec,q,Number.isFinite(v)?v:"",u,origin||"computed-live"]);
+ const addText=(sec,q,v,u,origin)=>rows.push([sec,q,String(v),u||"-",origin||"computed-live"]);
+ addText("0-context","lab","LAB 66 - Airport & Airfield Engineering Lab","-","context");
+ addText("0-context","credit","المطور مرتضى / Developer Mortada","-","context");
+ addText("0-context","educational_only","true - educational only, not airport design, operations planning or code compliance","-","context");
+ addText("0-context","operations_csv_origin",s.s8?(csvOriginLabel(s.s8.origin)+" ("+s.s8.origin+")"):"no valid operations analysis","-","context");
+ if(s.s1){add("1-runway","ISA_temperature",s.s1.isa,"degC");add("1-runway","factor_elevation",s.s1.fElev,"-");
+  add("1-runway","factor_temperature",s.s1.fTemp,"-");add("1-runway","factor_gradient",s.s1.fGrad,"-");
+  add("1-runway","corrected_length",s.s1.corrected,"m");add("1-runway","TORA",s.s1.tora,"m");
+  add("1-runway","TODA",s.s1.toda,"m");add("1-runway","ASDA",s.s1.asda,"m");add("1-runway","LDA",s.s1.lda,"m");
+  add("1-runway","margin_TODA_minus_corrected",s.s1.margin,"m");}
+ if(s.s2){add("2-wind","headwind_component",s.s2.head,"kt");add("2-wind","crosswind_component",s.s2.cross,"kt");
+  add("2-wind","frequency_sum",s.s2.freqSum,"%");
+  if(s.s2.coverage===null)rows.push(["2-wind","wind_rose_coverage",null,"%","computed-live"]);
+  else add("2-wind","wind_rose_coverage",s.s2.coverage,"%");
+  addText("2-wind","sectors_exceeding_limit",s.s2.failing.length?s.s2.failing.join(" "):"none");
+  s.s2.sectors.forEach(sec=>{add("2-wind","sector_"+sec.name+"_freq",sec.freq,"%","input");
+   add("2-wind","sector_"+sec.name+"_speed",sec.spd,"kt","input");
+   add("2-wind","sector_"+sec.name+"_crosswind",sec.cross,"kt");});}
+ if(s.s3){add("3-pavement","ACN_PCN_ratio_simplified",s.s3.ratio,"-");
+  add("3-pavement","total_repetitions",s.s3.totalReps,"-");
+  add("3-pavement","simplified_thickness",s.s3.t,"mm");}
+ if(s.s4){add("4-ols","approach_surface_height",s.s4.approachH,"m");
+  add("4-ols","funnel_half_width",s.s4.funnelHalf,"m");
+  addText("4-ols","governing_surface",s.s4.inside?"approach":"transitional");
+  add("4-ols","allowable_height",s.s4.allowable,"m");add("4-ols","clearance",s.s4.clearance,"m");}
+ if(s.s5){add("5-capacity","effective_interval",s.s5.interval,"s");
+  add("5-capacity","throughput",s.s5.throughput,"mov/h");add("5-capacity","utilisation_rho",s.s5.rho,"-");
+  if(s.s5.delay===null)rows.push(["5-capacity","simplified_delay_over_capacity",null,"min","computed-live"]);
+  else add("5-capacity","simplified_delay",s.s5.delay,"min");
+  add("5-capacity","stands_required",s.s5.stands,"-");}
+ if(s.s6){add("6-apron","stand_footprint",s.s6.standArea,"m2");
+  add("6-apron","apron_area",s.s6.apron,"m2");add("6-apron","apron_area_ha",s.s6.apron/10000,"ha");
+  add("6-apron","usable_fuel",s.s6.usableFuel,"m3");add("6-apron","fuel_days",s.s6.fuelDays,"days");
+  add("6-apron","bags_per_hour",s.s6.bagsH,"bags/h");add("6-apron","belts_required",s.s6.belts,"-");
+  add("6-apron","belt_utilisation",s.s6.beltUtil,"%");}
+ if(s.s7){addText("7-noise","screening_disclaimer","simplified single-event screening only - not INM/AEDT, not a regulatory contour, SEL is not Leq/Ldn","-","context");
+  add("7-noise","screening_radius",s.s7.radius,"m");
+  add("7-noise","screening_area",s.s7.areaKm2,"km2");add("7-noise","population_in_radius",s.s7.pop,"people");}
+ if(s.s8){const o=s.s8.origin;
+  add("8-operations-csv","n_hours",s.s8.n,"-",o);
+  add("8-operations-csv","total_movements",s.s8.totalMov,"-",o);
+  add("8-operations-csv","peak_hour",s.s8.peakHour,"h",o);
+  add("8-operations-csv","peak_movements",s.s8.peakMov,"-",o);
+  if(s.s8.windCoverage===null)rows.push(["8-operations-csv","movements_weighted_wind_coverage",null,"%",o]);
+  else add("8-operations-csv","movements_weighted_wind_coverage",s.s8.windCoverage,"%",o);
+  add("8-operations-csv","mean_delay",s.s8.meanDelay,"min",o);
+  add("8-operations-csv","max_delay",s.s8.maxDelay,"min",o);
+  s.s8.rows.forEach(rw=>{add("8-operations-csv","row_hour_"+rw.hour+"_movements",rw.movements,"-",o);
+   add("8-operations-csv","row_hour_"+rw.hour+"_wind_dir_deg",rw.dir,"deg",o);
+   add("8-operations-csv","row_hour_"+rw.hour+"_wind_speed_kt",rw.spd,"kt",o);
+   add("8-operations-csv","row_hour_"+rw.hour+"_delay_min",rw.delay,"min",o);});}
+ Object.keys(SPECS).forEach(id=>{const el=$(id);if(el)add("9-inputs",id,Number(el.value),"-","input");});
+ return rows;
+}
+function download(name,content,type){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+$("expCsv").addEventListener("click",()=>{
+ if(exportBlocked())return;
+ download("lab66-airport-results.csv","\uFEFF"+exportRows().map(r=>r.map(csvCell).join(",")).join("\n")+"\n","text/csv;charset=utf-8");
+ logEvent("صُدّرت النتائج CSV مع سياق المختبر ووسم مصدر بيانات التشغيل.",
+  "Results exported as CSV with lab context and operations-data origin label.");
+});
+$("expJson").addEventListener("click",()=>{
+ if(exportBlocked())return;
+ const inputs={};Object.keys(SPECS).forEach(id=>{inputs[id]=Number($(id).value);});
+ download("lab66-airport-results.json",JSON.stringify({
+  lab:"LAB 66 — Airport & Airfield Engineering Lab",credit:"المطور مرتضى / Developer Mortada",
+  educationalOnly:true,exportedAt:new Date().toISOString(),inputs,
+  results:Object.fromEntries(exportRows().slice(1).map(r=>[r[0]+":"+r[1],{value:r[2],unit:r[3],origin:r[4]}])),
+  operationsCsvOrigin:state.s8?state.s8.origin:null,
+  operationsCsv:{origin:state.s8?state.s8.origin:null,rows:state.s8?state.s8.rows:[],text:$("csvText").value}},null,2),"application/json");
+ logEvent("صُدّرت النتائج JSON مع المدخلات كاملة.","Results exported as JSON with full inputs.");
+});
+</script>
+<script>
+"use strict";
+/* ---- MORTADA ANIMATION SYSTEM v2: airport hero scene, single rAF loop total,
+   hero DPR<=2 (particles drawn inside hero scene), chart DPR<=1.5,
+   pause on visibilitychange/off-screen, static frame under reduced motion ---- */
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+let heroRaf=null,heroStart=performance.now(),heroVisible=true;
+function drawHero(now){
+ const c=$("heroCanvas");if(!c)return;
+ const rect=c.getBoundingClientRect(),w=Math.max(300,Math.round(rect.width)),h=Math.round(rect.height)||300,
+ dpr=Math.min(2,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+ const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ const t=reducedMotion.matches?0:(now-heroStart)/1000;
+ const g=ctx.createLinearGradient(0,0,0,h);
+ g.addColorStop(0,"#0a1f45");g.addColorStop(0.45,"#123a5e");g.addColorStop(0.62,"#0d3a2e");g.addColorStop(1,"#07122b");
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ const horizon=h*0.58,cx=w/2;
+ /* stars / airfield particles */
+ ctx.fillStyle="rgba(125,211,252,.8)";
+ for(let i=0;i<40;i++){
+  const sx=(i*97.3)%w,sy=(i*53.7)%(horizon*0.9),tw=reducedMotion.matches?0.7:0.45+0.55*Math.abs(Math.sin(t*1.4+i));
+  ctx.globalAlpha=tw;ctx.beginPath();ctx.arc(sx,sy,i%5===0?2:1.2,0,7);ctx.fill();}
+ ctx.globalAlpha=1;
+ /* radar rings + sweep, upper inline-end corner */
+ const rx=w*0.86,ry=h*0.24,rmax=Math.min(w,h)*0.20;
+ for(let i=1;i<=3;i++){ctx.strokeStyle="rgba(52,211,153,"+(0.5-i*0.12)+")";ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.arc(rx,ry,rmax*i/3,0,7);ctx.stroke();}
+ const sweep=t*0.9;
+ ctx.strokeStyle="rgba(52,211,153,.95)";ctx.lineWidth=2.2;ctx.beginPath();
+ ctx.moveTo(rx,ry);ctx.lineTo(rx+Math.cos(sweep)*rmax,ry+Math.sin(sweep)*rmax);ctx.stroke();
+ for(let i=0;i<5;i++){const a=i*1.35+0.6,rr=rmax*(0.35+0.13*i);
+  const blip=reducedMotion.matches?0.8:Math.max(0.15,Math.cos(sweep-a));
+  ctx.fillStyle="rgba(251,191,36,"+blip+")";ctx.beginPath();
+  ctx.arc(rx+Math.cos(a)*rr,ry+Math.sin(a)*rr,3,0,7);ctx.fill();}
+ /* distant terminal silhouettes + tower */
+ ctx.fillStyle="rgba(7,18,43,.85)";
+ ctx.fillRect(w*0.04,horizon-h*0.07,w*0.20,h*0.07);
+ ctx.fillRect(w*0.70,horizon-h*0.05,w*0.16,h*0.05);
+ ctx.fillRect(w*0.145,horizon-h*0.20,w*0.018,h*0.20);
+ ctx.fillRect(w*0.125,horizon-h*0.235,w*0.058,h*0.04);
+ ctx.fillStyle="rgba(251,191,36,.9)";
+ for(let i=0;i<9;i++)ctx.fillRect(w*0.055+i*w*0.02,horizon-h*0.045,3,3);
+ const beacon=reducedMotion.matches?1:(Math.sin(t*4)>0?1:0.15);
+ ctx.fillStyle="rgba(239,68,68,"+beacon+")";ctx.beginPath();
+ ctx.arc(w*0.154,horizon-h*0.25,3.4,0,7);ctx.fill();
+ /* runway in perspective */
+ const farHalf=w*0.045,nearHalf=w*0.34;
+ const rg=ctx.createLinearGradient(0,horizon,0,h);
+ rg.addColorStop(0,"#1b2b4a");rg.addColorStop(1,"#0a1428");
+ ctx.fillStyle=rg;ctx.beginPath();
+ ctx.moveTo(cx-farHalf,horizon);ctx.lineTo(cx+farHalf,horizon);
+ ctx.lineTo(cx+nearHalf,h);ctx.lineTo(cx-nearHalf,h);ctx.closePath();ctx.fill();
+ ctx.strokeStyle="rgba(232,243,255,.75)";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(cx-farHalf,horizon);ctx.lineTo(cx-nearHalf,h);
+ ctx.moveTo(cx+farHalf,horizon);ctx.lineTo(cx+nearHalf,h);ctx.stroke();
+ /* threshold piano keys near viewer */
+ ctx.fillStyle="rgba(232,243,255,.9)";
+ const thY=h*0.90,thHalf=nearHalf*0.86;
+ for(let i=0;i<6;i++){const x0=cx-thHalf+(2*thHalf/6)*i;
+  ctx.fillRect(x0+3,thY,2*thHalf/6-6,h*0.055);}
+ /* centreline dashes rushing toward viewer */
+ for(let i=0;i<9;i++){
+  const f=reducedMotion.matches?i/9:((i/9+t*0.22)%1);
+  const y=horizon+(h-horizon)*f*f,dw=1.5+f*7,dl=4+f*f*h*0.09;
+  ctx.fillStyle="rgba(251,191,36,"+(0.35+0.65*f)+")";
+  ctx.fillRect(cx-dw/2,y,dw,dl);}
+ /* edge lights pulsing in sequence */
+ for(let i=0;i<=10;i++){
+  const f=i/10,y=horizon+(h-horizon)*f*f,half=farHalf+(nearHalf-farHalf)*f*f;
+  const pulse=reducedMotion.matches?0.9:0.45+0.55*Math.abs(Math.sin(t*3-f*6));
+  ctx.fillStyle="rgba(125,211,252,"+pulse+")";
+  ctx.beginPath();ctx.arc(cx-half-7,y,1.6+f*3.4,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(cx+half+7,y,1.6+f*3.4,0,7);ctx.fill();}
+ /* approach light bar + PAPI */
+ ctx.fillStyle="rgba(52,211,153,.95)";
+ for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(cx+(i-2)*w*0.018,horizon-4,2.4,0,7);ctx.fill();}
+ /* plane: rolls down runway, rotates, climbs, loops */
+ const cyc=reducedMotion.matches?0.35:(t%9)/9;
+ let px,py,scale,rot;
+ if(cyc<0.55){const f=cyc/0.55;px=cx;py=horizon+(h*0.30)*f*f;scale=0.25+f*0.9;rot=0;}
+ else{const f=(cyc-0.55)/0.45;px=cx+f*w*0.30;py=h*0.88-f*h*0.62;scale=1.15-f*0.45;rot=-0.38*f;}
+ ctx.save();ctx.translate(px,py);ctx.rotate(rot);ctx.scale(scale,scale);
+ const pg=ctx.createLinearGradient(0,-14,0,14);
+ pg.addColorStop(0,"#e8f3ff");pg.addColorStop(0.55,"#7dd3fc");pg.addColorStop(1,"#2563eb");
+ ctx.fillStyle=pg;
+ ctx.beginPath(); /* fuselage */
+ ctx.moveTo(34,0);ctx.quadraticCurveTo(20,-8,-16,-6);ctx.lineTo(-30,-16);ctx.lineTo(-26,-3);
+ ctx.lineTo(-30,7);ctx.lineTo(-14,6);ctx.quadraticCurveTo(18,8,34,0);ctx.fill();
+ ctx.fillStyle="rgba(167,139,250,.95)"; /* wing */
+ ctx.beginPath();ctx.moveTo(2,2);ctx.lineTo(-12,20);ctx.lineTo(-20,20);ctx.lineTo(-8,1);ctx.closePath();ctx.fill();
+ ctx.fillStyle="rgba(52,211,153,.95)"; /* tail fin accent */
+ ctx.beginPath();ctx.moveTo(-16,-6);ctx.lineTo(-30,-18);ctx.lineTo(-24,-4);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#07122b"; /* windows */
+ for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(20-i*6,-2.5,1.6,0,7);ctx.fill();}
+ const strobe=reducedMotion.matches?0.9:(Math.sin(t*7)>0.55?1:0.1);
+ ctx.fillStyle="rgba(239,68,68,"+strobe+")";ctx.beginPath();ctx.arc(-13,19,2.6,0,7);ctx.fill();
+ ctx.restore();
+ /* wind sock */
+ const wx=w*0.10,wy=horizon+h*0.10;
+ ctx.strokeStyle="rgba(232,243,255,.8)";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx,wy-h*0.11);ctx.stroke();
+ const flap=reducedMotion.matches?0:Math.sin(t*5)*3;
+ ctx.fillStyle="#f59e0b";ctx.beginPath();
+ ctx.moveTo(wx,wy-h*0.11);ctx.lineTo(wx+w*0.055,wy-h*0.105+flap);ctx.lineTo(wx+w*0.055,wy-h*0.085+flap);
+ ctx.lineTo(wx,wy-h*0.082);ctx.closePath();ctx.fill();
+}
+function heroLoop(now){
+ drawHero(now);
+ if(!reducedMotion.matches&&!document.hidden&&heroVisible)heroRaf=requestAnimationFrame(heroLoop);
+ else heroRaf=null;
+}
+function startHero(){
+ if(heroRaf!==null||!heroVisible)return;
+ if(reducedMotion.matches){drawHero(performance.now());return;}
+ heroRaf=requestAnimationFrame(heroLoop);
+}
+if("IntersectionObserver" in window){
+ new IntersectionObserver(entries=>{
+  heroVisible=entries[0].isIntersecting;
+  if(heroVisible)startHero();
+ },{threshold:0.02}).observe($("heroCanvas"));
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)startHero();});
+if(reducedMotion.addEventListener)reducedMotion.addEventListener("change",startHero);
+/* scroll progress + pointer glow (no extra rAF: direct style writes) */
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $("mzScroll").style.width=(max>0?100*scrollY/max:0)+"%";
+},{passive:true});
+window.addEventListener("pointermove",e=>{
+ const gl=$("mzGlow");gl.style.left=e.clientX+"px";gl.style.top=e.clientY+"px";
+ /* Sabouna eyes follow pointer/touch (never under reduced motion) */
+ if(reducedMotion.matches)return;
+ document.querySelectorAll(".sab-fab .pupil").forEach(p=>{
+  const fab=$("sabFab").getBoundingClientRect(),
+  dx=e.clientX-(fab.left+fab.width/2),dy=e.clientY-(fab.top+fab.height/2),
+  m=Math.hypot(dx,dy)||1;
+  p.style.transform="translate("+(dx/m*3)+"px,"+(dy/m*3.4)+"px)";});
+},{passive:true});
+/* ---- language ---- */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const k=el.dataset.i18n;el.textContent=lang==="ar"?(AR[k]||el.textContent):(EN[k]||el.textContent);});
+ $("langBtn").textContent=lang==="ar"?"English":"العربية";
+ $("sabInput").setAttribute("aria-label",L("رسالتك إلى صابونة AI","Your message to Sabouna AI"));
+ $("mainNav").setAttribute("aria-label",L("تنقّل LAB 66","LAB 66 navigation"));
+ $("sabFab").setAttribute("aria-label",L("افتح مساعدة صابونة AI","Open the Sabouna AI assistant"));
+ $("sabClose").setAttribute("aria-label",L("أغلق صابونة AI","Close Sabouna AI"));
+ $("sabPanel").setAttribute("aria-label",L("صابونة AI","Sabouna AI"));
+ $("csvText").setAttribute("aria-label",L("بيانات CSV للتشغيل: رأس hour,movements,wind_dir_deg,wind_speed_kt,delay_min ثم صفوف ساعة وحركات وريح وتأخير","Operations CSV data: header hour,movements,wind_dir_deg,wind_speed_kt,delay_min then rows of hour, movements, wind and delay"));
+ const canvasLabels={
+  heroCanvas:["مشهد مطار متحرك: مدرج بمنظور وأضواء حافة نابضة وطائرة تتحرك وحلقات رادار دوّارة","Animated airport scene: runway in perspective with pulsing edge lights, a moving plane and rotating radar rings"],
+  chartDeclDash:["رسم المسافات المعلنة","Declared distances chart"],
+  chartRoseDash:["رسم وردة الرياح","Wind rose chart"],
+  chartDelayDash:["رسم التأخير مقابل الطلب","Delay versus demand chart"],
+  chartDecl:["رسم المسافات المعلنة والطول المصحّح","Declared distances and corrected length chart"],
+  chartRose:["رسم تكرار قطاعات وردة الرياح","Wind-rose sector frequency chart"],
+  chartPave:["رسم السماكة مقابل CBR","Thickness versus CBR chart"],
+  chartOls:["رسم سطح الاقتراب والعائق","Approach surface and obstacle chart"],
+  chartDelay:["رسم التأخير مقابل الطلب","Delay versus demand chart"],
+  chartApron:["رسم مساحة الساحة","Apron area chart"],
+  chartNoise:["رسم مستوى الضوضاء مقابل المسافة","Noise level versus distance chart"],
+  chartMov:["رسم الحركات لكل ساعة","Movements per hour chart"]};
+ Object.keys(canvasLabels).forEach(id=>{const el=$(id);if(el)el.setAttribute("aria-label",L(canvasLabels[id][0],canvasLabels[id][1]));});
+ roseLabels();renderChips();computeAll();
+}
+$("langBtn").addEventListener("click",()=>{
+ lang=lang==="ar"?"en":"ar";applyLang();
+ logEvent("بُدّلت اللغة إلى العربية.","Language switched to English.");
+});
+/* ---- inputs ---- */
+Object.keys(SPECS).forEach(id=>{$(id).addEventListener("input",computeAll);});
+let resizeTimer=null;
+window.addEventListener("resize",()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{drawAllCharts();drawHero(performance.now());},120);
+});
+$("csvAnalyse").addEventListener("click",()=>{
+ if(analyseCsv())logEvent("حُلّل CSV التشغيل ("+state.s8.n+" ساعة، المصدر: "+csvOriginLabel(state.s8.origin)+").",
+  "Operations CSV analysed ("+state.s8.n+" hours, origin: "+csvOriginLabel(state.s8.origin)+").");
+});
+$("csvSample").addEventListener("click",()=>{
+ csvOrigin="synthetic-sample";$("csvText").value=SAMPLE_CSV;analyseCsv();
+ logEvent("حُمّلت العيّنة الاصطناعية الموسومة.","Labelled synthetic sample loaded.");
+});
+$("csvDownload").addEventListener("click",()=>{
+ download("lab66-operations-sample-synthetic.csv",SAMPLE_CSV,"text/csv");
+ logEvent("نُزّلت عيّنة التشغيل الاصطناعية الموسومة CSV.","Labelled synthetic operations sample downloaded as CSV.");
+});
+$("csvText").addEventListener("input",()=>{
+ csvOrigin="user-entered";$("csvOrigin").textContent=csvOriginText();
+ analyseCsv();
+});
+$("csvFileBtn").addEventListener("click",()=>$("csvFile").click());
+$("csvFile").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>200*1024){showSec(8,null,[L("الملف أكبر من ٢٠٠KB","File exceeds 200 KB")]);state.s8=null;drawMovChart();return;}
+ f.text().then(txt=>{csvOrigin="user-entered";$("csvText").value=txt.replace(/^\uFEFF/,"");analyseCsv();})
+ .catch(()=>{state.s8=null;showSec(8,null,[L("تعذّرت قراءة الملف — جرّب ملف CSV نصياً آخر أو الصق البيانات","Could not read that file — try another text CSV file or paste the data")]);drawMovChart();})
+ .finally(()=>{e.target.value="";});
+});
+/* ---- Sabouna AI: local lab answers from live data; general questions via Sabouna service.
+   History sent is capped at the last 10 turns. No API-key field ever. ---- */
+let sabInFlight=false;
+const sabHistory=[];
+function sabAdd(text,who){
+ const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;
+}
+function renderChips(){
+ const chips=[L("ما مؤشرات لوحة التحكم في هذا المختبر؟","What are the dashboard KPIs in this lab?"),
+  L("اشرح طول المدرج المصحّح وهامش TODA بقيمي الحالية","Explain the corrected runway length and TODA margin with my current values"),
+  L("ما تغطية وردة الرياح والرياح العرضية الآن؟","What are the wind-rose coverage and crosswind now?"),
+  L("كيف أستخدم قسم CSV التشغيل في هذا المختبر؟","How do I use the operations CSV section in this lab?"),
+  L("مساعدة: ما أقسام هذا المختبر؟","Help: what are this lab's sections?")];
+ const box=$("sabChips");box.innerHTML="";
+ chips.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;
+  b.addEventListener("click",()=>sabAsk(c));box.appendChild(b);});
+}
+function sabLocal(q){
+ const s=state,has=(...ws)=>ws.some(w=>q.includes(w));
+ if(has("لوحة التحكم","لوحة","dashboard","kpi","مؤشرات"))
+  return L("لوحة التحكم في هذا المختبر فيها ١٤ مؤشراً حياً. الآن: طول مصحّح "+(s.s1?fmt(s.s1.corrected,0)+" m":"—")+"، هامش TODA ‏"+(s.s1?fmt(s.s1.margin,0)+" m":"—")+"، رياح عرضية "+(s.s2?fmt(s.s2.cross,2)+" kt":"—")+"، تغطية "+(s.s2&&s.s2.coverage!==null?fmt(s.s2.coverage,1)+"%":"—")+"، إنتاجية "+(s.s5?fmt(s.s5.throughput,1)+" حركة/ساعة":"—")+"، تأخير "+(s.s5&&s.s5.delay!==null?fmt(s.s5.delay,2)+" min":"—")+". غيّر أي مدخل وستتحدث فوراً.",
+   "This lab's dashboard has 14 live KPIs. Right now: corrected length "+(s.s1?fmt(s.s1.corrected,0)+" m":"—")+", TODA margin "+(s.s1?fmt(s.s1.margin,0)+" m":"—")+", crosswind "+(s.s2?fmt(s.s2.cross,2)+" kt":"—")+", coverage "+(s.s2&&s.s2.coverage!==null?fmt(s.s2.coverage,1)+"%":"—")+", throughput "+(s.s5?fmt(s.s5.throughput,1)+" mov/h":"—")+", delay "+(s.s5&&s.s5.delay!==null?fmt(s.s5.delay,2)+" min":"—")+". Change any input and they update at once.");
+ if(has("مدرج","runway","toda","tora","asda","lda","طول"))
+  return L("قسم المدرج في هذا المختبر (القسم ١): تصحيحات تعليمية بأسلوب ICAO — ارتفاع +٧٪/٣٠٠ m، حرارة +١٪/°C فوق ISA، ميل +١٠٪/١٪ — بالتتابع. قيمك الحالية: طول مصحّح "+(s.s1?fmt(s.s1.corrected,1)+" m":"—")+"، TORA ‏"+(s.s1?fmt(s.s1.tora,0):"—")+"، TODA ‏"+(s.s1?fmt(s.s1.toda,0):"—")+"، ASDA ‏"+(s.s1?fmt(s.s1.asda,0):"—")+"، LDA ‏"+(s.s1?fmt(s.s1.lda,0):"—")+" m، والهامش "+(s.s1?fmt(s.s1.margin,1)+" m":"—")+(s.s1&&s.s1.margin<0?" (قصور — TODA أقصر من المصحّح)":"")+". تعليمي فقط، ليس تصميم مدرج.",
+   "The runway section in this lab (section 1): ICAO-style educational corrections — elevation +7%/300 m, temperature +1%/°C above ISA, gradient +10%/1% — applied sequentially. Your current values: corrected length "+(s.s1?fmt(s.s1.corrected,1)+" m":"—")+", TORA "+(s.s1?fmt(s.s1.tora,0):"—")+", TODA "+(s.s1?fmt(s.s1.toda,0):"—")+", ASDA "+(s.s1?fmt(s.s1.asda,0):"—")+", LDA "+(s.s1?fmt(s.s1.lda,0):"—")+" m, margin "+(s.s1?fmt(s.s1.margin,1)+" m":"—")+(s.s1&&s.s1.margin<0?" (shortfall — TODA shorter than corrected)":"")+". Educational only, not runway design.");
+ if(has("رياح","wind","عرضية","crosswind","وردة","تغطية","coverage"))
+  return L("قسم الرياح في هذا المختبر (القسم ٢): رأسية V·cos(الفرق) وعرضية |V·sin(الفرق)|. الآن رأسية "+(s.s2?fmt(s.s2.head,2)+" kt":"—")+" وعرضية "+(s.s2?fmt(s.s2.cross,2)+" kt":"—")+" مقابل حدّك "+(s.s2?fmt(s.s2.xwindLimit,1)+" kt":"—")+". تغطية وردة الرياح "+(s.s2&&s.s2.coverage!==null?fmt(s.s2.coverage,1)+"%":"— (مجموع التكرار يجب أن يساوي ١٠٠٪)")+(s.s2&&s.s2.failing.length?"، وقطاعات فوق الحد: "+s.s2.failing.join(", "):"")+". الاتجاهان قابلان للاستخدام، لذا لا تُخصم الريح الخلفية هنا.",
+   "The wind section in this lab (section 2): headwind V·cos(difference), crosswind |V·sin(difference)|. Now headwind "+(s.s2?fmt(s.s2.head,2)+" kt":"—")+", crosswind "+(s.s2?fmt(s.s2.cross,2)+" kt":"—")+" against your limit "+(s.s2?fmt(s.s2.xwindLimit,1)+" kt":"—")+". Wind-rose coverage "+(s.s2&&s.s2.coverage!==null?fmt(s.s2.coverage,1)+"%":"— (frequencies must sum to 100%)")+(s.s2&&s.s2.failing.length?", sectors over the limit: "+s.s2.failing.join(", "):"")+". Both directions usable, so tailwind is not deducted here.");
+ if(has("رصف","pavement","acn","pcn","cbr","سماكة"))
+  return L("قسم الرصف في هذا المختبر (القسم ٣): نسبة ACN/PCN مبسّطة موسومة "+(s.s3?fmt(s.s3.ratio,3):"—")+" وسماكة مرنة من منحنى CBR مبسّط "+(s.s3?fmt(s.s3.t,1)+" mm":"—")+" عند "+(s.s3?fmt(s.s3.totalReps,0):"—")+" تكرار كلي. ليست تحديد PCN رسمياً ولا تصميم FAA.",
+   "The pavement section in this lab (section 3): simplified labelled ACN/PCN ratio "+(s.s3?fmt(s.s3.ratio,3):"—")+" and flexible thickness from a simplified CBR curve "+(s.s3?fmt(s.s3.t,1)+" mm":"—")+" at "+(s.s3?fmt(s.s3.totalReps,0):"—")+" total repetitions. Not an official PCN determination, not FAA design.");
+ if(has("عائق","obstacle","ols","خلوص","clearance","اختراق"))
+  return L("قسم العوائق في هذا المختبر (القسم ٤): داخل قمع الاقتراب (نصف عرضه 150+0.15·المسافة) يحكم سطح الاقتراب، وخارجه السطح الانتقالي (الإزاحة−75)·0.143. الآن السطح الحاكم "+(s.s4?(s.s4.inside?"الاقتراب":"الانتقالي"):"—")+"، المسموح "+(s.s4?fmt(s.s4.allowable,2)+" m":"—")+"، والخلوص "+(s.s4?fmt(s.s4.clearance,2)+" m":"—")+(s.s4&&s.s4.clearance<0?" (اختراق!)":"")+". فحص مبسّط موسوم، ليس OLS كاملاً.",
+   "The obstacle section in this lab (section 4): inside the approach funnel (half-width 150+0.15·distance) the approach surface governs; outside, the transitional surface (offset−75)·0.143. Now governing: "+(s.s4?(s.s4.inside?"approach":"transitional"):"—")+", allowable "+(s.s4?fmt(s.s4.allowable,2)+" m":"—")+", clearance "+(s.s4?fmt(s.s4.clearance,2)+" m":"—")+(s.s4&&s.s4.clearance<0?" (penetration!)":"")+". A labelled simplified check, not a full OLS.");
+ if(has("سعة","capacity","تأخير","delay","إنتاجية","throughput","بوابات","مواقف","stands","gates"))
+  return L("قسم السعة في هذا المختبر (القسم ٥): فاصل فعال = الأكبر بين الفصل والإشغال، إنتاجية 3600/الفاصل = "+(s.s5?fmt(s.s5.throughput,1)+" حركة/ساعة":"—")+"، ρ ‏"+(s.s5?fmt(s.s5.rho,3):"—")+"، تأخير M/D/1 مبسّط "+(s.s5&&s.s5.delay!==null?fmt(s.s5.delay,2)+" min":"— (تجاوز سعة أو مدخل غير صالح)")+"، ومواقف مطلوبة "+(s.s5?fmt(s.s5.stands,0):"—")+". تقدير تعليمي، ليس محاكاة حركة جوية.",
+   "The capacity section in this lab (section 5): effective interval = max(separation, occupancy), throughput 3600/interval = "+(s.s5?fmt(s.s5.throughput,1)+" mov/h":"—")+", ρ "+(s.s5?fmt(s.s5.rho,3):"—")+", simplified M/D/1-style delay "+(s.s5&&s.s5.delay!==null?fmt(s.s5.delay,2)+" min":"— (over capacity or invalid input)")+", stands required "+(s.s5?fmt(s.s5.stands,0):"—")+". An educational estimate, not air-traffic simulation.");
+ if(has("وقود","fuel","أمتعة","baggage","ساحة","apron","أحزمة","belts"))
+  return L("قسم العمليات الأرضية في هذا المختبر (القسم ٦): مساحة ساحة "+(s.s6?fmt(s.s6.apron,0)+" m²":"—")+" لعدد "+(s.s6?fmt(s.s6.stands,0):"—")+" موقف، مخزون وقود "+(s.s6?fmt(s.s6.fuelDays,2)+" يوم":"—")+"، وأحزمة أمتعة "+(s.s6?fmt(s.s6.belts,0):"—")+" باستغلال "+(s.s6?fmt(s.s6.beltUtil,1)+"%":"—")+". نماذج مبسّطة موسومة بعوامل تدخلها أنت.",
+   "The ground-operations section in this lab (section 6): apron area "+(s.s6?fmt(s.s6.apron,0)+" m²":"—")+" for "+(s.s6?fmt(s.s6.stands,0):"—")+" stands, fuel storage "+(s.s6?fmt(s.s6.fuelDays,2)+" days":"—")+", baggage belts "+(s.s6?fmt(s.s6.belts,0):"—")+" at "+(s.s6?fmt(s.s6.beltUtil,1)+"%":"—")+" utilisation. Labelled simplified models with your own factors.");
+ if(has("ضوضاء","noise","سكان","population"))
+  return L("قسم الضوضاء في هذا المختبر (القسم ٧): نصف قطر فرز حدث واحد بانتشار كروي فقط r=100·10^((Lref−Lthr)/20) = "+(s.s7?fmt(s.s7.radius,0)+" m":"—")+"، وسكان داخل الدائرة "+(s.s7?fmt(s.s7.pop,0):"—")+" بكثافتك. ليس INM/AEDT ولا محيطاً تنظيمياً، وSEL لحدث واحد ليس Leq.",
+   "The noise section in this lab (section 7): single-event screening radius from spherical spreading only, r=100·10^((Lref−Lthr)/20) = "+(s.s7?fmt(s.s7.radius,0)+" m":"—")+", population inside the circle "+(s.s7?fmt(s.s7.pop,0):"—")+" at your density. Not INM/AEDT, not a regulatory contour, and single-event SEL is not Leq.");
+ if(has("csv","تشغيل","operations","ساعة الذروة","peak"))
+  return L("قسم CSV التشغيل في هذا المختبر (القسم ٨): رأس دقيق hour,movements,wind_dir_deg,wind_speed_kt,delay_min وصفوف صارمة — أي خطأ يمسح النتائج ويُذكر برقم سطره. بياناتك الحالية: "+(s.s8?fmt(s.s8.totalMov,0)+" حركة، ذروة "+fmt(s.s8.peakMov,0)+" عند "+fmt(s.s8.peakHour,0)+":00، تغطية ريح مرجّحة بالحركات "+(s.s8.windCoverage!==null?fmt(s.s8.windCoverage,1)+"%":"—")+"، متوسط تأخير "+fmt(s.s8.meanDelay,2)+" min، المصدر "+csvOriginLabel(s.s8.origin):"لا تحليل صالح بعد")+". العيّنة الافتراضية اصطناعية موسومة.",
+   "The operations CSV section in this lab (section 8): exact header hour,movements,wind_dir_deg,wind_speed_kt,delay_min and strict rows — any error clears results and is reported with its line number. Your current data: "+(s.s8?fmt(s.s8.totalMov,0)+" movements, peak "+fmt(s.s8.peakMov,0)+" at "+fmt(s.s8.peakHour,0)+":00, movements-weighted wind coverage "+(s.s8.windCoverage!==null?fmt(s.s8.windCoverage,1)+"%":"—")+", mean delay "+fmt(s.s8.meanDelay,2)+" min, origin "+csvOriginLabel(s.s8.origin):"no valid analysis yet")+". The default sample is labelled synthetic.");
+ if(has("مساعدة","help","كيف أستخدم","how do i use","طريقة الاستخدام","هذا المختبر","this lab","أقسام"))
+  return L("هذا المختبر (LAB 66) ثمانية أقسام: طول مدرج ومسافات معلنة، رياح ووردة تغطية، رصف ACN/PCN وCBR، عوائق OLS، سعة وتأخير وبوابات، ساحة ووقود وأمتعة، فرز ضوضاء، وCSV تشغيل صارم — فوقها لوحة ١٤ مؤشراً حياً وتصدير CSV/JSON يُحجب عند أي مدخل غير صالح. اسألني بكلمات مثل: مدرج، رياح، رصف، عائق، سعة، تأخير، وقود، ضوضاء، csv، لوحة. تعليمي فقط، ليس تصميم مطار ولا مطابقة كود.",
+   "This lab (LAB 66) has eight sections: runway length and declared distances, wind and coverage rose, ACN/PCN and CBR pavement, OLS obstacles, capacity/delay/gates, apron/fuel/baggage, noise screening and strict operations CSV — with a 14-KPI live dashboard and CSV/JSON export that is blocked while any input is invalid. Ask me with words like: runway, wind, pavement, obstacle, capacity, delay, fuel, noise, csv, dashboard. Educational only, not airport design or code compliance.");
+ return null;
+}
+function isSafetyRequest(q){
+ /* Context-scoped guard, plain substrings: a design/operations intent only
+    counts with airport/airfield context, so innocent requests pass through. */
+ const has=(...ws)=>ws.some(w=>q.includes(w));
+ const strong=has("code compliance","certify","annex 14 compliance","faa approval","شهادة سلامة","مطابقة كود","اعتماد سلامة","مطابقة annex");
+ if(strong)return true;
+ const context=has("airport","airfield","runway","aerodrome","apron","operations",
+  "مطار","مدرج","مدرجات","ساحة المطار","عمليات جوية","تشغيل المطار");
+ if(!context)return false;
+ return has("safe","safety","approve","final design","design","build","operate","calculate for construction",
+  "آمن","سلامة","اعتمد","صمم","صمّم","تصميم","ابنِ","شغّل","نهائي");
+}
+async function sabAsk(text){
+ const q=String(text||"").trim().slice(0,2000);
+ if(!q){
+  sabAdd(L("اكتب سؤالك أولاً ثم اضغط إرسال — أو اختر أحد الأسئلة المقترحة.","Type your question first, then press Send — or pick a suggested question."),"bot");
+  return;
+ }
+ if(sabInFlight){
+  sabAdd(L("لحظة — ما زلت أعمل على رسالتك السابقة.","One moment — I am still working on your previous message."),"bot");
+  return;
+ }
+ sabInFlight=true;$("sabSendBtn").disabled=true;
+ let timer=null;
+ try{
+  sabAdd(q,"user");
+  const ql=q.toLowerCase();
+  let reply=null;
+  if(isSafetyRequest(ql)){
+   reply=L("ما أقدر أعتمد تصميم مطار أو مدرج حقيقي أو تشغيله أو مطابقة كود (ICAO Annex 14 أو FAA) — هذا المختبر تعليمي بنماذج مبسّطة موسومة فقط، والقرارات الحقيقية تحتاج مهندساً مرخّصاً وجهة تنظيمية. أقدر أشرح لك أي قسم أو مؤشر هنا بقيمك الحية.",
+    "I can't approve a real airport or runway design, its operations, or code compliance (ICAO Annex 14 or FAA) — this lab is educational with labelled simplified models only, and real decisions need a licensed engineer and a regulator. I can explain any section or KPI here with your live values.");
+   sabAdd(reply,"bot");
+  }else if((reply=sabLocal(ql))!==null){
+   sabAdd(reply,"bot");
+  }else{
+   const thinking=sabAdd(L("جاي تشتغل…","Working…"),"bot");
+   try{
+    const ctrl=new AbortController();timer=setTimeout(()=>ctrl.abort(),30000);
+    const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+     method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+     body:JSON.stringify({message:q,project:"LAB 66 Airport & Airfield Engineering Lab",lang:lang,history:sabHistory.slice(-10)})});
+    const data=await res.json().catch(()=>null);
+    reply=data&&typeof data.reply==="string"?data.reply.trim():"";
+    if(!res.ok||!reply)throw new Error("empty");
+    thinking.textContent=reply;
+   }catch(e){
+    reply=L("عذراً، خدمة الأسئلة العامة غير متاحة الآن. أسئلة هذا المختبر أجيب عنها محلياً فوراً — جرّب أحد الأسئلة المقترحة.",
+     "Sorry, the general-question service is unavailable right now. Questions about this lab I answer locally at once — try a suggested question.");
+    thinking.textContent=reply;
+   }
+  }
+  sabHistory.push({role:"user",content:q});
+  if(reply)sabHistory.push({role:"assistant",content:reply});
+  while(sabHistory.length>20)sabHistory.shift();
+ }finally{
+  if(timer!==null)clearTimeout(timer);
+  sabInFlight=false;$("sabSendBtn").disabled=false;
+  $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+ }
+}
+$("sabForm").addEventListener("submit",e=>{
+ e.preventDefault();const v=$("sabInput").value;if(sabInFlight){sabAsk(v);return;}$("sabInput").value="";sabAsk(v);
+});
+$("sabFab").addEventListener("click",()=>{
+ const p=$("sabPanel"),open=p.classList.toggle("open");
+ $("sabFab").setAttribute("aria-expanded",String(open));
+ if(open&&!$("sabMsgs").children.length)
+  sabAdd(L("أهلاً! أنا صابونة AI. اسألني عن أقسام هذا المختبر ومؤشرات لوحتك الحية — أجيب محلياً من بياناتك. الأسئلة العامة أرسلها لخدمة صابونة.",
+   "Hello! I am Sabouna AI. Ask me about this lab's sections and your live dashboard KPIs — I answer locally from your data. General questions go to the Sabouna service."),"bot");
+ if(open)$("sabInput").focus();
+});
+$("sabClose").addEventListener("click",()=>{
+ $("sabPanel").classList.remove("open");$("sabFab").setAttribute("aria-expanded","false");$("sabFab").focus();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))$("sabClose").click();
+});
+/* ---- init ---- */
+$("csvText").value=SAMPLE_CSV;
+roseLabels();
+renderChips();
+computeAll();
+logEvent("فُتح LAB 66 وحُسبت المؤشرات الأربعة عشر من المدخلات الافتراضية؛ بيانات التشغيل ووردة الرياح عيّنات اصطناعية موسومة.",
+ "LAB 66 opened; 14 KPIs computed from default inputs; operations data and wind rose are labelled synthetic samples.");
+startHero();
+</script>
+</body>
+</html>
